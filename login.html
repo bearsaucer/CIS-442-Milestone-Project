@@ -1,225 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Account Login | Kodak Business Hub</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Account Login | Kodak Business Hub</title>
     <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-
+    <!-- Top announcement banner -->
     <div class="top-bar">
-<p>COMMERCIAL PRINT / TEXTILE</p>
-</div>
-
+        <p>COMMERCIAL PRINT / TEXTILE</p>
+    </div>
+    <!-- Main site header, navigation, and account link -->
     <header class="site-header">
-
         <a class="brand" href="index.html">
-<span class="brand-mark">K</span>
-<span class="brand-name">KODAK<small>BUSINESS HUB</small></span>
-</a>
-
+            <span class="brand-mark">K</span>
+            <span class="brand-name">KODAK<small>BUSINESS HUB</small></span>
+        </a>
         <nav class="navigation" aria-label="Main navigation">
-<a href="index.html">Home</a>
-<a href="products.html">Products</a>
-<a href="order.html">Orders</a>
-<a href="support.html">Support</a>
-</nav>
-
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="order.html">Orders</a>
+            <a href="support.html">Support</a>
+        </nav>
         <a class="account-button" href="login.html" aria-current="page">
             Business Account
-</a>
-
+        </a>
     </header>
-
+    <!-- Account login and sign-up flow -->
     <main class="login-content">
-
+        <!-- Page intro -->
         <section class="intro">
-<p class="small-heading">BUSINESS ACCOUNT</p>
-
+            <p class="small-heading">BUSINESS ACCOUNT</p>
             <h1>Welcome</h1>
-
             <p class="intro-text">
-                Log in to your business account, or sign up if this is your first visit.
-                After a successful login or signup, you will be taken to the homepage for further details.
-</p>
-</section>
-
-        <!-- Choose whether the visitor wants to log in or sign up. -->
-<section class="login-card" id="account-options">
-
+                Log in to your business account, or sign up if this is your first visit. After a successful login or sign-up, you will go to the homepage for more details.
+            </p>
+        </section>
+        <!-- Initial mode selector (toggled via script.js) -->
+        <section class="login-card" id="account-options">
             <h2>Continue to Your Account</h2>
-
-            <p>Choose an option to get started Please.</p>
-
+            <p>Choose an option to get started.</p>
             <div class="order-buttons">
-
                 <button type="button" class="login-button" id="show-login">
                     Log In with a Business Account
-</button>
-
+                </button>
                 <button type="button" class="login-button" id="show-signup">
                     Sign Up with a Business Account
-</button>
-
+                </button>
             </div>
-</section>
-
-        <!-- Login form -->
-<section class="login-card" id="login-section" hidden>
-
-            <h2>Log In</h2>
-
-            <form class="login-form"
-                  id="login-form"
-                  action="login.php"
-                  method="POST">
-
-                <label for="login-email">Business Email</label>
-
-                <input
-                    type="email"
-                    id="login-email"
-                    name="loginEmail"
-                    placeholder="name@company.com"
-                    autocomplete="username"
-                    required
->
-
-                <label for="login-password">Password</label>
-
-                <input
-                    type="password"
-                    id="login-password"
-                    name="loginPassword"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
->
-
-                <button type="submit">
-                    Log In and Continue
-</button>
-
-            </form>
-
-            <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
-
-            <p class="login-switch">
-                Are you new company?
-
-                <button type="button" class="text-button" id="login-to-signup">
-                    Please Create a business account Here
-</button>
-</p>
-
         </section>
-
-        <!-- Sign-up form -->
-<section class="login-card" id="signup-section" hidden>
-
-            <h2>Sign Up</h2>
-
-            <form class="signup-form"
-                  id="signup-form"
-                  action="login.php"
-                  method="POST">
-
-                <label for="company-name">Company Name</label>
-
-                <input
-                    type="text"
-                    id="company-name"
-                    name="companyName"
-                    placeholder="Enter your company name"
-                    required
->
-
-                <label for="signup-email">Business Email</label>
-
-                <input
-                    type="email"
-                    id="signup-email"
-                    name="signupEmail"
-                    placeholder="name@company.com"
-                    autocomplete="username"
-                    required
->
-
-                <label for="signup-password">Create a Password</label>
-
-                <input
-                    type="password"
-                    id="signup-password"
-                    name="signupPassword"
-                    placeholder="Create a password (at least 8 characters)"
-                    autocomplete="new-password"
-                    minlength="8"
-                    required
->
-
-                <label for="confirm-password">Confirm Password</label>
-
-                <input
-                    type="password"
-                    id="confirm-password"
-                    name="confirmPassword"
-                    placeholder="Type the password again"
-                    autocomplete="new-password"
-                    minlength="8"
-                    required
->
-
-                <button type="submit">
-                    Create Account and Continue
-</button>
-
+        <!-- Existing account login form -->
+        <section class="login-card" id="login-section" hidden>
+            <h2>Log In</h2>
+            <form class="login-form" id="login-form" action="login.php" method="POST">
+                <label for="login-email">Business Email</label>
+                <input type="email" id="login-email" name="loginEmail" placeholder="name@company.com" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="submit">Log In and Continue</button>
             </form>
-
+            <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+            <p class="login-switch">
+                Are you a new company?
+                <button type="button" class="text-button" id="login-to-signup">
+                    Create a business account here
+                </button>
+            </p>
+        </section>
+        <!-- New business account registration form -->
+        <section class="login-card" id="signup-section" hidden>
+            <h2>Sign Up</h2>
+            <form class="signup-form" id="signup-form" action="login.php" method="POST">
+                <label for="company-name">Company Name</label>
+                <input type="text" id="company-name" name="companyName" placeholder="Enter your company name" required>
+                <label for="signup-email">Business Email</label>
+                <input type="email" id="signup-email" name="signupEmail" placeholder="name@company.com" autocomplete="username" required>
+                <label for="signup-password">Create a Password</label>
+                <input type="password" id="signup-password" name="signupPassword" placeholder="Create a password (at least 8 characters)" autocomplete="new-password" minlength="8" required>
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirmPassword" placeholder="Type the password again" autocomplete="new-password" minlength="8" required>
+                <button type="submit">Create Account and Continue</button>
+            </form>
             <p class="form-message" id="signup-message" role="status" aria-live="polite"></p>
-
             <p class="login-switch">
                 Already have an account?
-
-                <button type="button" class="text-button" id="signup-to-login">
-                    Log in
-</button>
-</p>
-
+                <button type="button" class="text-button" id="signup-to-login">Log in</button>
+            </p>
         </section>
-
-        <!-- Student project notice -->
-<div class="prototype-notice">
-
+        <!-- Student project disclaimer -->
+        <div class="prototype-notice">
             <strong>Student project notice:</strong>
-
-            This front-end demonstration is not an official Kodak account service.
-            Do not use sensitive business information.
-
+            This front-end demonstration is not an official Kodak account service. Do not use sensitive business information.
         </div>
-
     </main>
-
+    <!-- Footer navigation and student disclaimer -->
     <footer class="site-footer">
-
         <div class="footer-links">
-<a href="index.html">Home</a>
-<a href="products.html">Products</a>
-<a href="order.html">Orders</a>
-<a href="support.html">Support</a>
-<a href="login.html">Business Account</a>
-</div>
-
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="order.html">Orders</a>
+            <a href="support.html">Support</a>
+            <a href="login.html">Business Account</a>
+        </div>
         <p class="disclaimer">
-            This is a student website concept and is not an official
-            Kodak account service.
-</p>
-
+            This is a student website concept and is not an official Kodak account service.
+        </p>
     </footer>
-
 </body>
-</html
+</html>
