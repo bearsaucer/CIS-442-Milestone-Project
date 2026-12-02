@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | Kodak Business Hub</title>
+
+    <!-- Connects this page to the website's shared CSS file. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Checks the visitor's login session. -->
+    <script src="script.js" defer></script>
+
+    <!-- Styling used only on this Product Details page. -->
+    <style>
+
+        .detail-page {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .detail-breadcrumb {
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-breadcrumb a {
+            color: #005a9c;
+            text-decoration: none;
+        }
+
+        .product-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .detail-image-container {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-image-container img {
+            width: 100%;
+            max-height: 430px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .detail-category {
+            display: inline-block;
+            background: #fff0c2;
+            color: #684c00;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .detail-information h1 {
+            font-size: 32px;
+            margin: 0 0 15px;
+            color: #222;
+        }
+
+        .detail-short-description {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .availability-note {
+            color: #555;
+            font-size: 14px;
+            margin: 15px 0 25px;
+        }
+
+        .detail-quote-button {
+            display: inline-block;
+            background: #005a9c;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .detail-quote-button:hover {
+            background: #003f70;
+        }
+
+        .detail-description-section {
+            margin-top: 45px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .detail-description-section h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .detail-description-section p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .detail-description-section ul {
+            line-height: 2;
+            color: #555;
+            padding-left: 22px;
+        }
+
+        .detail-applications {
+            margin-top: 30px;
+        }
+
+        .detail-source {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .detail-source a {
+            color: #005a9c;
+        }
+
+        .detail-disclaimer {
+            margin-top: 25px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-products {
+            display: inline-block;
+            margin-top: 30px;
+            color: #005a9c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .product-not-found {
+            padding: 40px;
+            text-align: center;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 750px) {
+
+            .product-detail-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .detail-information h1 {
+                font-size: 26px;
+            }
+
+            .detail-image-container {
+                min-height: 250px;
+            }
+
+            .detail-description-section {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Top category bar, matching the other website pages. -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            COMMERCIAL PRINT / TEXTILE
+        </div>
+    </div>
+
+    <!-- Main website header. -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">K</span>
+
+            <span class="brand-name">
+                KODAK
+                <small>BUSINESS HUB</small>
+            </span>
+        </a>
+
+        <!-- Main navigation links. -->
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a class="active" href="products.html">Products</a>
+            <a href="order.html">Orders</a>
+            <a href="support.html">Support</a>
+        </nav>
+
+        <a href="login.html" class="account-button">
+            Business Account
+        </a>
+
+    </header>
+
+
+    <!-- Product information area. -->
+    <main class="detail-page">
+
+        <div class="detail-breadcrumb">
+            <a href="products.html">Products</a>
+            &gt;
+            <span id="breadcrumb-product">Product Details</span>
+        </div>
+
+
+        <!-- This section is filled using the product ID in the URL. -->
+        <section id="product-content">
+
+            <div class="product-detail-layout">
+
+                <!-- Product photograph. -->
+                <div class="detail-image-container">
+
+                    <img
+                        id="detail-image"
+                        src=""
+                        alt="Kodak product photograph"
+                    >
+
+                </div>
+
+
+                <!-- Main product information. -->
+                <div class="detail-information">
+
+                    <span class="detail-category" id="detail-category">
+                        Product Category
+                    </span>
+
+                    <h1 id="detail-name">
+                        Product Name
+                    </h1>
+
+                    <p
+                        class="detail-short-description"
+                        id="detail-short-description">
+                    </p>
+
+                    <p class="availability-note">
+                        <strong>Availability:</strong>
+                        Contact our sales team to confirm product
+                        availability and pricing.
+                    </p>
+
+                    <!-- Opens the separate Request a Quote page.
+                         JavaScript fills in the correct product ID. -->
+                    <a
+                        href="request-quote.html"
+                        class="detail-quote-button"
+                        id="request-quote-button">
+                        Request a Quote
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Detailed product description. -->
+            <section class="detail-description-section">
+
+                <h2>Product Overview</h2>
+
+                <p id="detail-description"></p>
+
+
+                <!-- Displays product features. -->
+                <h2>Key Features and Benefits</h2>
+
+                <ul id="detail-features"></ul>
+
+
+                <!-- Displays common product applications. -->
+                <div class="detail-applications">
+
+                    <h2>Applications</h2>
+
+                    <p id="detail-applications"></p>
+
+                </div>
+
+
+                <!-- Links to the official Kodak product information. -->
+                <div class="detail-source">
+
+                    <strong>Official Product Information:</strong>
+
+                    <a
+                        id="official-product-link"
+                        href="https://www.kodak.com/en/print/products/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View Kodak Product Information
+                    </a>
+
+                </div>
+
+
+                <p class="detail-disclaimer">
+                    Product descriptions and images are provided for
+                    this educational website concept. Product
+                    specifications, configurations, pricing, and
+                    availability should be confirmed with Kodak.
+                    Images are sourced from Kodak's public product
+                    and information pages.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- Displays this message if the URL contains an invalid product ID. -->
+        <section
+            id="product-not-found"
+            class="product-not-found"
+            hidden>
+
+            <h1>Product Not Found</h1>
+
+            <p>
+                We could not find the product you requested.
+                Please return to the Products page and select a product.
+            </p>
+
+            <a href="products.html" class="detail-quote-button">
+                Back to Products
+            </a>
+
+        </section>
+
+
+        <!-- Returns the customer to the complete product catalog. -->
+        <a href="products.html" class="back-products">
+            &larr; Back to All Products
+        </a>
+
+    </main>
+
+
+    <!-- Website footer. -->
+    <footer class="site-footer">
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="order.html">Orders</a>
+            <a href="support.html">Support</a>
+            <a href="login.html">Business Account</a>
+        </div>
+
+        <p class="disclaimer">
+            Kodak Business Hub is a student website concept and is not
+            an official Kodak ordering platform.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Read the product ID passed from products.html.
+        // Example: product-detail.html?product=prosper-6000
+
+        const urlParameters = new URLSearchParams(window.location.search);
+
+        const productId = urlParameters.get("product");
+
+
+        // Product information for all nine products.
+        // The descriptions and features are based on Kodak product
+        // information, summarized in our own words.
+
+        const productData = {
+
+            "prosper-6000": {
+
+                name: "KODAK PROSPER 6000 Press",
+
+                category: "Digital Inkjet Printing Press",
+
+                image:
+                    "https://www.kodak.com/content/lp/_1680x1260_crop_center-center_41_line/printer_heritage_prosper_6000.jpg",
+
+                imageAlt:
+                    "KODAK PROSPER 6000 industrial digital inkjet press",
+
+                shortDescription:
+                    "A high-volume continuous inkjet printing press designed for commercial printers, publishers, and businesses that need reliable, high-quality production.",
+
+                description:
+                    "The KODAK PROSPER 6000 Press family uses Kodak Stream Inkjet Technology to combine the productivity of offset printing with the flexibility of digital printing. Kodak offers different configurations to support different printing needs. The 6000C is designed for higher-ink and heavier-substrate work such as direct mail and promotional printing. The 6000P is suited to publishing and lighter-substrate applications, while the 6000S supports full-color one-sided printing applications such as packaging.",
+
+                features: [
+                    "Uses KODAK Stream continuous inkjet technology.",
+                    "Designed for high-volume commercial printing.",
+                    "Available in three configurations: 6000C, 6000P, and 6000S.",
+                    "Supports offset-class image quality on a range of papers.",
+                    "Designed to reduce make-ready time and improve production efficiency.",
+                    "Kodak reports output capacity of up to 125 million pages per month."
+                ],
+
+                applications:
+                    "Direct mail, promotional materials, books, publishing, catalogs, newspapers, and selected packaging applications.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/inkjet-printing-presses/prosper-6000/"
+
+            },
+
+
+            "prosper-7000": {
+
+                name: "KODAK PROSPER 7000 Turbo Press",
+
+                category: "High-Speed Digital Inkjet Press",
+
+                image:
+                    "https://www.kodak.com/content/images/kodak-prosper-7000-turbo-mercury.jpg",
+
+                imageAlt:
+                    "KODAK PROSPER 7000 Turbo industrial inkjet press",
+
+                shortDescription:
+                    "A high-speed production inkjet press designed for printing businesses that handle large volumes and need flexible production speeds.",
+
+                description:
+                    "The KODAK PROSPER 7000 Turbo Press uses Kodak Stream Inkjet Technology and KODAK EKTACOLOR Inks. It offers three print modes so a print business can choose a balance between speed and image quality depending on the job. Kodak reports a maximum speed of 410 meters per minute in Turbo mode. The press is designed to help commercial printers move suitable long-run jobs from traditional offset processes to digital production.",
+
+                features: [
+                    "Maximum speed of up to 410 meters per minute in Turbo mode.",
+                    "Three production modes: Quality, Performance, and Turbo.",
+                    "Uses KODAK Stream Inkjet Technology.",
+                    "Designed for high-volume production environments.",
+                    "Supports a range of coated and uncoated paper stocks.",
+                    "Works with KODAK EKTACOLOR Inks."
+                ],
+
+                applications:
+                    "Books, catalogs, direct mail, transactional documents, newspaper printing, and other high-volume commercial printing jobs.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/inkjet-printing-presses/prosper-7000-turbo/"
+
+            },
+
+
+            "magnus-platesetter": {
+
+                name: "KODAK MAGNUS Platesetters",
+
+                category: "Computer-to-Plate Equipment",
+
+                image:
+                    "https://www.kodak.com/content/images/_1200x630_crop_center-center_82_none/magnus-q4800-xlf.jpg?mtime=1742609537",
+
+                imageAlt:
+                    "KODAK MAGNUS Q4800 computer-to-plate system",
+
+                shortDescription:
+                    "Computer-to-plate equipment that converts digital printing layouts into printing plates for commercial offset printing operations.",
+
+                description:
+                    "KODAK MAGNUS Platesetters are part of Kodak's computer-to-plate product range. These systems are used in the prepress stage of printing. They take prepared digital page layouts and image them onto printing plates before those plates are used on an offset press. The MAGNUS Q4800 is designed for extra-large-format production and supports automated plate handling, multiple pallet configurations, and high-volume platemaking.",
+
+                features: [
+                    "Computer-to-plate technology for digital platemaking.",
+                    "Uses KODAK SQUARESPOT Imaging Technology.",
+                    "Automated plate loading and unloading options.",
+                    "Designed for high-volume commercial printing operations.",
+                    "MAGNUS Q4800 supports up to eight automated pallets.",
+                    "The Q4800 can support up to 4,800 plates in its maximum automated configuration."
+                ],
+
+                applications:
+                    "Commercial offset printing, large-format printing, catalogs, magazines, books, direct mail, and other professional print production.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/offset/ctp-systems/magnus-q4800-platesetter/"
+
+            },
+
+
+            "prosper-imprinting": {
+
+                name: "KODAK PROSPER Imprinting Systems",
+
+                category: "Hybrid Digital Printing System",
+
+                image:
+                    "https://www.kodak.com/content/blog-news/_3600x2400_crop_center-center_50_line/prosper-print-bar.jpg",
+
+                imageAlt:
+                    "KODAK PROSPER Print Bar imprinting equipment",
+
+                shortDescription:
+                    "A digital inkjet system that adds variable-data printing capabilities to compatible traditional printing presses and production equipment.",
+
+                description:
+                    "KODAK PROSPER Imprinting Systems allow printing businesses to add digital inkjet capabilities to existing production equipment instead of replacing the entire press. The system can be integrated into compatible offset, flexographic, gravure, and finishing workflows. Depending on the configuration, businesses can add text, images, codes, and personalized information to printed materials during production.",
+
+                features: [
+                    "Combines digital inkjet printing with existing production workflows.",
+                    "Supports variable-data printing and personalization.",
+                    "Can add barcodes, serialized codes, and security codes.",
+                    "Available in different printhead and system configurations.",
+                    "Can support monochrome, spot color, and process color applications.",
+                    "Designed to integrate with compatible existing equipment."
+                ],
+
+                applications:
+                    "Direct mail, forms, packaging, product decoration, labels, personalized promotions, security printing, and other variable-data printing applications.",
+
+                source:
+                    "https://www.kodak.com/content/pdfs/print/KODAK-PROSPER-Imprinting-Systems-Brochure-EN.pdf"
+
+            },
+
+
+            "finishing-solutions": {
+
+                name: "KODAK Finishing Solutions",
+
+                category: "Printing Finishing Equipment",
+
+                image:
+                    "https://www.kodak.com/content/images/_1200x630_crop_center-center_82_none/prosper-7000-versatility.jpg?mtime=1742609745",
+
+                imageAlt:
+                    "Industrial paper handling and finishing equipment",
+
+                shortDescription:
+                    "Paper-handling and finishing equipment designed to support continuous printing workflows and help commercial printers manage printed rolls.",
+
+                description:
+                    "KODAK Finishing Solutions support the handling of printed materials after or around the printing process. Kodak's portfolio includes roll-to-roll equipment such as unwinders and rewinders. These systems can work with KODAK PROSPER Presses, other roll-fed inkjet presses, and compatible hybrid web workflows. They help maintain consistent paper movement through production.",
+
+                features: [
+                    "Supports continuous paper handling.",
+                    "Includes unwinding and rewinding solutions.",
+                    "Designed to work with compatible roll-fed printing systems.",
+                    "Supports production workflow efficiency.",
+                    "Can be used with Kodak PROSPER Presses and other compatible equipment."
+                ],
+
+                applications:
+                    "Commercial printing, roll-fed digital printing, continuous web production, and print finishing operations.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/finishing-solutions/"
+
+            },
+
+
+            "ektacolor-inks": {
+
+                name: "KODAK EKTACOLOR Inks",
+
+                category: "Digital Ink Supply",
+
+                image:
+                    "https://www.kodak.com/content/images/kodak-prosper-7000-turbo-mercury.jpg",
+
+                imageAlt:
+                    "KODAK PROSPER printing system compatible with EKTACOLOR Inks",
+
+                shortDescription:
+                    "Water-based inkjet inks developed for Kodak Stream printing technology, supporting color consistency and high-speed commercial printing.",
+
+                description:
+                    "KODAK EKTACOLOR Inks are formulated for use with Kodak Stream Inkjet Technology. Kodak uses a specialized pigment milling process to create very fine pigment particles. The inks are designed to provide rich color, image detail, and consistent printing performance. They are used with compatible PROSPER presses and imprinting systems.",
+
+                features: [
+                    "Formulated for KODAK Stream Inkjet Technology.",
+                    "Water-based ink formulations.",
+                    "Fine pigment particles created through Kodak's milling process.",
+                    "Designed for color consistency and image quality.",
+                    "Available for compatible PROSPER presses and imprinting systems.",
+                    "Supports a range of commercial printing applications."
+                ],
+
+                applications:
+                    "Publishing, direct mail, packaging, personal care applications, and other compatible commercial inkjet printing work.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/inks/ektacolor-inks/"
+
+            },
+
+
+            "kodachrome-inks": {
+
+                name: "KODAK KODACHROME Inks",
+
+                category: "Digital Ink Supply",
+
+                image:
+                    "https://www.kodak.com/content/images/_1680x1260_crop_center-center_41_line/kodachrome-inks-print-sustainably.jpg",
+
+                imageAlt:
+                    "KODAK KODACHROME ink color samples",
+
+                shortDescription:
+                    "Water-based pigment inks developed for compatible Kodak inkjet technologies, with a focus on color quality, image stability, and detail.",
+
+                description:
+                    "KODAK KODACHROME Inks use Kodak's specialized pigment milling technology. The inks are designed to produce detailed images, strong color, and image stability. Kodak identifies these inks for use with its ULTRASTREAM inkjet technology. They are part of Kodak's broader range of commercial inkjet materials.",
+
+                features: [
+                    "Water-based pigment ink formulation.",
+                    "Uses Kodak's specialized pigment milling process.",
+                    "Designed for color quality and image stability.",
+                    "Supports detailed printing results.",
+                    "Developed for compatible Kodak ULTRASTREAM technology."
+                ],
+
+                applications:
+                    "Compatible high-quality digital inkjet printing applications where color, detail, and image stability are important.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/inks/kodachrome-inks/"
+
+            },
+
+
+            "kodacolor-dispersions": {
+
+                name: "KODACOLOR Dispersions",
+
+                category: "Pigment Dispersion Materials",
+
+                image:
+                    "https://www.kodak.com/content/images/_1680x1260_crop_center-center_41_line/kodachrome-inks-print-sustainably.jpg",
+
+                imageAlt:
+                    "Kodak pigment-based ink materials and color samples",
+
+                shortDescription:
+                    "Concentrated pigment dispersions developed for ink manufacturers and original equipment manufacturers that produce inkjet formulations.",
+
+                description:
+                    "KODACOLOR Dispersions are not finished ink products for ordinary printer use. They are concentrated pigment materials intended for inkjet ink manufacturers and OEMs. Kodak describes them as using ultra-fine pigment particles and formulations designed to help prevent pigment aggregation. These materials support stable color, consistent performance, and reliable jetting in ink manufacturing workflows.",
+
+                features: [
+                    "Designed for ink manufacturers and OEMs.",
+                    "Contains concentrated pigment dispersions.",
+                    "Uses ultra-fine pigment particles.",
+                    "Designed to support dispersion stability.",
+                    "Supports consistent color and reliable jetting.",
+                    "Can be used in selected continuous and drop-on-demand inkjet formulations."
+                ],
+
+                applications:
+                    "Ink manufacturing, industrial inkjet formulations, and selected piezo drop-on-demand, continuous inkjet, and thermal inkjet applications.",
+
+                source:
+                    "https://www.kodak.com/content/pdfs/print/KODACOLOR-Dispersions-brochure-EN.pdf"
+
+            },
+
+
+            "optimax-primers": {
+
+                name: "KODAK OPTIMAX Primers",
+
+                category: "Printing Primer and Pre-Coating",
+
+                image:
+                    "https://www.kodak.com/content/images/optimax-precoater-front-v2.jpg",
+
+                imageAlt:
+                    "KODAK OPTIMAX pre-coater equipment",
+
+                shortDescription:
+                    "Water-based primers designed to prepare printing surfaces and improve ink adhesion, image quality, and print durability on compatible substrates.",
+
+                description:
+                    "KODAK OPTIMAX Primers are designed to work with Kodak PROSPER continuous inkjet technology and compatible EKTACOLOR and KODACHROME Inks. The primer is applied to the printing surface before ink is deposited. This helps control how the ink interacts with the material and can improve image quality, drying, and durability.",
+
+                features: [
+                    "Water-based primer formulations.",
+                    "Designed for compatible KODAK PROSPER technology.",
+                    "Helps improve ink receptivity and adhesion.",
+                    "Can reduce dot gain and mottle.",
+                    "Supports improved drying and print durability.",
+                    "Designed to support de-inking and recycling opportunities."
+                ],
+
+                applications:
+                    "Commercial digital printing, labels, packaging, and printing on compatible paper, plastic, and film substrates.",
+
+                source:
+                    "https://www.kodak.com/en/print/product/digital/inks/optimax-primers/"
+
+            }
+
+        };
+
+
+        // Find the product that matches the ID in the URL.
+        const selectedProduct = productData[productId];
+
+
+        // Get the HTML elements that need to be updated.
+        const productContent = document.getElementById("product-content");
+
+        const notFoundMessage =
+            document.getElementById("product-not-found");
+
+
+        // If a valid product ID exists, display its information.
+        if (selectedProduct) {
+
+            // Display the product name and category.
+            document.getElementById("detail-name").textContent =
+                selectedProduct.name;
+
+            document.getElementById("detail-category").textContent =
+                selectedProduct.category;
+
+            document.getElementById("breadcrumb-product").textContent =
+                selectedProduct.name;
+
+
+            // Display the product photograph.
+            const productImage =
+                document.getElementById("detail-image");
+
+            productImage.src = selectedProduct.image;
+
+            productImage.alt = selectedProduct.imageAlt;
+
+
+            // Display the product descriptions.
+            document.getElementById("detail-short-description").textContent =
+                selectedProduct.shortDescription;
+
+            document.getElementById("detail-description").textContent =
+                selectedProduct.description;
+
+            document.getElementById("detail-applications").textContent =
+                selectedProduct.applications;
+
+
+            // Add each product feature to the feature list.
+            const featureList =
+                document.getElementById("detail-features");
+
+            selectedProduct.features.forEach(function(feature) {
+
+                const listItem = document.createElement("li");
+
+                listItem.textContent = feature;
+
+                featureList.appendChild(listItem);
+
+            });
+
+
+            // Connect to the official Kodak product information page.
+            document.getElementById("official-product-link").href =
+                selectedProduct.source;
+
+
+            // Set the browser tab title to the selected product.
+            document.title =
+                selectedProduct.name + " | Kodak Business Hub";
+
+
+            // Send the selected product ID to the new Request a Quote page.
+            // The quote page uses this ID to fill in the product name.
+            document.getElementById("request-quote-button").href =
+                "request-quote.html?product=" + encodeURIComponent(productId);
+
+
+            // If an image does not load, display a helpful message.
+            productImage.addEventListener("error", function() {
+
+                this.alt =
+                    "Product image could not be loaded. Please visit the official Kodak product information page.";
+
+                this.style.display = "none";
+
+                const imageMessage = document.createElement("p");
+
+                imageMessage.textContent =
+                    "The product image could not be loaded. Please use the official Kodak product link below.";
+
+                document.querySelector(".detail-image-container")
+                    .appendChild(imageMessage);
+
+            });
+
+        } else {
+
+            // Hide the normal product page if the product ID is invalid.
+            productContent.hidden = true;
+
+            // Display the Product Not Found message.
+            notFoundMessage.hidden = false;
+
+        }
+
+    </script>
+
+</body>
+</html>
