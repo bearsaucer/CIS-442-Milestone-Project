@@ -1,290 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Document metadata, stylesheet, and deferred script setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Request a product quote for commercial print and textile solutions.">
     <title>Request a Quote | Kodak Business Hub</title>
-
-    <!-- Connects this page to the website's shared stylesheet -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Page-specific styling for the quote request form -->
-    <style>
-        .quote-page {
-            max-width: 850px;
-            margin: 45px auto;
-            padding: 25px;
-        }
-
-        .quote-intro {
-            margin-bottom: 30px;
-        }
-
-        .quote-form {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        .quote-form h2 {
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .quote-submit {
-            background: #005a9c;
-            color: white;
-            border: none;
-            padding: 13px 25px;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .quote-submit:hover {
-            background: #003f70;
-        }
-
-        .quote-message {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            display: none;
-            background: #e8f5e9;
-            color: #245b2a;
-        }
-
-        .required-note {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        @media (max-width: 600px) {
-            .quote-page {
-                margin: 20px auto;
-                padding: 15px;
-            }
-
-            .quote-form {
-                padding: 20px;
-            }
-        }
-    </style>
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <!-- Website header -->
+    <!-- Top announcement banner -->
+    <div class="top-bar">
+        <p>COMMERCIAL PRINT / TEXTILE</p>
+    </div>
+    <!-- Main site header, navigation, and account link -->
     <header class="site-header">
-        <div class="brand">
-            <a href="index.html" class="brand-name">
-                KODAK BUSINESS HUB
-            </a>
-        </div>
-
-        <!-- Main website navigation -->
-        <nav class="navigation">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">K</span>
+            <span class="brand-name">
+                KODAK
+                <small>BUSINESS HUB</small>
+            </span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="order.html">Orders</a>
             <a href="support.html">Support</a>
         </nav>
+        <a class="account-button" href="login.html">
+            Business Account
+        </a>
     </header>
-
+    <!-- Quote request intro and form -->
     <main class="quote-page">
-
-        <!-- Page introduction -->
+        <!-- Page intro -->
         <section class="quote-intro">
+            <p class="small-heading">QUOTE REQUEST</p>
             <h1>Request a Quote</h1>
-
             <p>
-                Interested in one of our Kodak products?
-                Complete the form below and provide your project
-                requirements. Our sales team can review your request
-                and provide pricing information.
+                Interested in one of our Kodak products? Complete the form below and provide your project requirements. Our sales team can review your request and provide pricing information.
             </p>
         </section>
-
-        <!-- Quote request form -->
+        <!-- Customer and project quote form -->
         <section class="quote-form">
-
             <h2>Customer and Product Information</h2>
-
             <p class="required-note">
                 Fields marked with * are required.
             </p>
-
-            <form id="request-quote-form">
-
-                <!-- Product information is filled from the Product Details page -->
+            <!-- Submits quote data via POST to request-qoute.php -->
+            <form id="request-quote-form" action="request-qoute.php" method="POST">
                 <div class="form-group">
                     <label for="product-name">Selected Product *</label>
-
-                    <input
-                        type="text"
-                        id="product-name"
-                        name="productName"
-                        placeholder="Select a product"
-                        readonly
-                        required
-                    >
+                    <input type="text" id="product-name" name="productName" placeholder="Enter or select a product" readonly required>
                 </div>
-
-                <!-- Keep the product ID so the request can be connected
-                     to the correct product when a database is added -->
-                <input
-                    type="hidden"
-                    id="product-id"
-                    name="productId"
-                >
-
-                <!-- Customer name -->
+                <input type="hidden" id="product-id" name="productId">
                 <div class="form-group">
                     <label for="customer-name">Full Name *</label>
-
-                    <input
-                        type="text"
-                        id="customer-name"
-                        name="customerName"
-                        placeholder="Enter your full name"
-                        required
-                    >
+                    <input type="text" id="customer-name" name="customerName" placeholder="Enter your full name" required>
                 </div>
-
-                <!-- Customer's company -->
                 <div class="form-group">
                     <label for="business-name">Business Name *</label>
-
-                    <input
-                        type="text"
-                        id="business-name"
-                        name="businessName"
-                        placeholder="Enter your company name"
-                        required
-                    >
+                    <input type="text" id="business-name" name="businessName" placeholder="Enter your company name" required>
                 </div>
-
-                <!-- Business email -->
                 <div class="form-group">
                     <label for="business-email">Business Email *</label>
-
-                    <input
-                        type="email"
-                        id="business-email"
-                        name="businessEmail"
-                        placeholder="name@company.com"
-                        required
-                    >
+                    <input type="email" id="business-email" name="businessEmail" placeholder="name@company.com" required>
                 </div>
-
-                <!-- Contact phone number -->
                 <div class="form-group">
                     <label for="phone">Phone Number *</label>
-
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        required
-                    >
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
                 </div>
-
-                <!-- Estimated product quantity -->
                 <div class="form-group">
                     <label for="quantity">Estimated Quantity *</label>
-
-                    <input
-                        type="number"
-                        id="quantity"
-                        name="quantity"
-                        min="1"
-                        placeholder="Enter the quantity needed"
-                        required
-                    >
+                    <input type="number" id="quantity" name="quantity" min="1" placeholder="Enter the quantity needed" required>
                 </div>
-
-                <!-- Customer's project requirements -->
                 <div class="form-group">
                     <label for="project-details">Project Details *</label>
-
-                    <textarea
-                        id="project-details"
-                        name="projectDetails"
-                        placeholder="Tell us about your project, intended use, or any special requirements..."
-                        required
-                    ></textarea>
+                    <textarea id="project-details" name="projectDetails" placeholder="Tell us about your project, intended use, or any special requirements..." required></textarea>
                 </div>
-
-                <!-- Submit the quote request -->
                 <button type="submit" class="quote-submit">
                     Submit Quote Request
                 </button>
-
-                <!-- Confirmation message shown after submission -->
-                <div
-                    id="quote-message"
-                    class="quote-message"
-                    role="status"
-                    aria-live="polite"
-                ></div>
-
+                <div id="quote-message" class="quote-message" role="status" aria-live="polite"></div>
             </form>
         </section>
-
     </main>
-
-    <!-- Website footer -->
+    <!-- Footer navigation, external reference links, and student disclaimer -->
     <footer class="site-footer">
-        <p>© 2026 Kodak Business Hub. All rights reserved.</p>
-
         <div class="footer-links">
+            <a href="index.html">Home</a>
             <a href="products.html">Products</a>
+            <a href="order.html">Orders</a>
             <a href="support.html">Support</a>
+            <a href="login.html">Business Account</a>
         </div>
-
+        <p class="research-links">
+            Research:
+            <a href="https://www.kodak.com/en/print/products/" target="_blank" rel="noopener noreferrer">
+                Kodak Print Products
+            </a>
+            |
+            <a href="https://www.kodak.com/en/print/page/industrial-decor-textile/" target="_blank" rel="noopener noreferrer">
+                Kodak Industrial Décor and Textile
+            </a>
+        </p>
         <p class="disclaimer">
-            Kodak Business Hub is a student-created website concept
-            for educational purposes.
+            Kodak Business Hub is a student-created website concept and is not an official Kodak ordering platform.
         </p>
     </footer>
-
+    <!-- Pre-fills product fields from ?product= query parameter -->
     <script>
-        // Read the product information passed from Product Details.
         const urlParameters = new URLSearchParams(window.location.search);
-
         const selectedProductId = urlParameters.get("product");
-
-        // Match product IDs with their display names.
+        // Map URL product slugs to display labels
         const products = {
             "prosper-6000": "KODAK PROSPER 6000 Press",
             "prosper-7000": "KODAK PROSPER 7000 Turbo Press",
@@ -296,58 +126,18 @@
             "kodacolor-dispersions": "KODAK KODACOLOR Dispersions",
             "optimax-primers": "KODAK OPTIMAX Primers"
         };
-
-        // Find the matching product name.
         const productName = products[selectedProductId];
-
         const productNameField = document.getElementById("product-name");
         const productIdField = document.getElementById("product-id");
-
-        // Automatically fill in the selected product.
+        // Lock product field when matched; allow free text when opened directly
         if (productName) {
             productNameField.value = productName;
             productIdField.value = selectedProductId;
+            productNameField.readOnly = true;
         } else {
-            // If no valid product was passed, explain what is missing.
-            productNameField.value = "Product not selected";
+            productNameField.value = "";
+            productNameField.readOnly = false;
         }
-
-        // Handle the quote form submission.
-        const quoteForm = document.getElementById("request-quote-form");
-        const quoteMessage = document.getElementById("quote-message");
-
-        quoteForm.addEventListener("submit", function(event) {
-
-            // Stop the browser from refreshing the page.
-            event.preventDefault();
-
-            // Make sure a valid product was selected.
-            if (!productName) {
-                quoteMessage.style.display = "block";
-                quoteMessage.textContent =
-                    "Please return to the Products page and select a product first.";
-                return;
-            }
-
-            // Show a confirmation for this website demonstration.
-            quoteMessage.style.display = "block";
-            quoteMessage.textContent =
-                "Thank you! Your quote request has been submitted for " +
-                productName +
-                ". This is a demonstration; the request has not been saved to a database or sent to Kodak.";
-
-            // Clear the customer-entered fields after submission.
-            quoteForm.reset();
-
-            // Keep the selected product displayed.
-            productNameField.value = productName;
-            productIdField.value = selectedProductId;
-        });
     </script>
-
-    <!-- Connects the page to the website's shared JavaScript -->
-    <script src="script.js" defer></script>
-
 </body>
 </html>
-
