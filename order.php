@@ -1,10 +1,9 @@
-
 <?php
 session_start();
 
 define('DB_HOST', 'csdb.brockport.edu');
 define('DB_USER', 'hchau1');
-define('DB_PASSWORD', 'YOUR_EXISTING_DATABASE_PASSWORD');
+define('DB_PASSWORD', '_fal26_1');
 define('DB_NAME', 'fal26_cis442_hchau1');
 
 $dbc = @mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME)
