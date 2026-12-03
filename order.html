@@ -1,3 +1,5 @@
+<!-- This file helps display the orders a company has under their account, this site displays current and past orders.
+This file also links to the request a qoute form and after the user submits the form the product shows up on here.-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +10,6 @@
     <script src="script.js" defer></script>
 </head>
 <body> 
-    <!-- Top announcement banner -->
     <div class="top-bar">
         <p>COMMERCIAL PRINT / TEXTILE</p>
     </div>
@@ -42,10 +43,13 @@
                 <p>Select one of the buttons to view that type of order and their details.</p>
             </div>
             <!-- Toggle buttons for current vs. past orders -->
+            <!-- Container for the buttons used to switch between current and past orders -->
             <div class="order-buttons" aria-label="Choose which orders to view">
+                <!-- Button to show current orders; selected by default -->
                 <button type="button" id="current-orders-button" class="selected" aria-controls="current-orders-panel" aria-pressed="true">
                     Current Orders
                 </button>
+                <!-- Button to show past orders -->
                 <button type="button" id="past-orders-button" aria-controls="past-orders-panel" aria-pressed="false">
                     Past Orders
                 </button>
@@ -90,7 +94,7 @@
                     </table>
                 </div>
             </section>
-            <!-- Student project notice -->
+            <!-- project notice -->
             <div class="prototype-notice">
                 <strong>Order information:</strong>
                 This is a student website concept.
