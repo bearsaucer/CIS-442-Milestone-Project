@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Document metadata, stylesheet, and deferred script setup -->
+    <!-- Page title and links to CSS and JavaScript files -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support | Kodak Business Hub</title>
@@ -9,11 +9,11 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Top announcement banner -->
     <div class="top-bar">
         <p>COMMERCIAL PRINT / TEXTILE</p>
     </div>
-    <!-- Main site header, navigation, and account link -->
+
+    <!-- Main header with logo and navigation links -->
     <header class="site-header">
         <a class="brand" href="index.html">
             <span class="brand-mark">K</span>
@@ -32,9 +32,10 @@
             Business Account
         </a>
     </header>
-    <!-- Customer support intro, ticket form, and reference card -->
+
+    <!-- Main support page content -->
     <main>
-        <!-- Page intro -->
+        <!-- Introduction and page heading -->
         <section class="intro">
             <p class="small-heading">CUSTOMER SUPPORT</p>
             <h1>How Can We Help?</h1>
@@ -42,13 +43,15 @@
                 Having an issue with a product, order, or account? Complete the form below so our support team can understand your concern and help find a solution.
             </p>
         </section>
-        <!-- Support request form and reference details -->
+
+        <!-- Support form and reference number -->
         <section class="business-tools">
             <div class="section-title">
                 <h2>Submit a Support Request</h2>
                 <p>Please provide your information and describe the issue.</p>
             </div>
-            <!-- Handled on submit/reset by script.js -->
+
+            <!-- Form for collecting customer support details -->
             <form id="support-form">
                 <div class="support-form-group">
                     <label for="full-name">Full Name *</label>
@@ -62,7 +65,8 @@
                     <label for="user-id">User ID *</label>
                     <input type="text" id="user-id" name="userId" placeholder="Enter your business account user ID" required>
                 </div>
-                <!-- Issue category selector -->
+
+                <!-- Dropdown menu for selecting the issue category -->
                 <div class="support-form-group">
                     <label for="issue-type">What does your issue relate to? *</label>
                     <select id="issue-type" name="issueType" required>
@@ -73,7 +77,8 @@
                         <option value="account">Account Issue</option>
                     </select>
                 </div>
-                <!-- Description field with live 2,000-character counter -->
+
+                <!-- Text area for describing the issue and character counter -->
                 <div class="support-form-group">
                     <label for="issue-description">
                         Describe Your Issue (Maximum 2,000 Characters) *
@@ -81,7 +86,8 @@
                     <textarea id="issue-description" name="issueDescription" rows="12" maxlength="2000" placeholder="Please explain the issue you are experiencing. Include any relevant details that could help us understand and resolve the problem." required></textarea>
                     <small id="character-count">0 / 2000 characters</small>
                 </div>
-                <!-- On-site vs. remote support selection -->
+
+                <!-- Radio buttons for choosing on-site or remote support -->
                 <fieldset class="support-form-group">
                     <legend>Do You Need a Support Person to Visit Your Location? *</legend>
                     <div class="support-radio-option">
@@ -93,13 +99,16 @@
                         <label for="visit-no">No, remote support is sufficient.</label>
                     </div>
                 </fieldset>
+
+                <!-- Buttons to submit or clear the form -->
                 <div class="support-form-buttons">
                     <button type="submit">Submit Support Request</button>
                     <button type="reset" class="reset-button">Clear Form</button>
                 </div>
                 <p id="support-message" role="status" aria-live="polite"></p>
             </form>
-            <!-- Demo reference number card -->
+
+            <!-- Example support reference number -->
             <div class="support-reference">
                 <p>Support Reference Number</p>
                 <h3>123-456-789</h3>
@@ -107,7 +116,8 @@
             </div>
         </section>
     </main>
-    <!-- Footer navigation and student disclaimer -->
+
+    <!-- Footer links and website disclaimer -->
     <footer class="site-footer">
         <div class="footer-links">
             <a href="index.html">Home</a>
