@@ -1,5 +1,3 @@
-/* GENERAL WEBSITE STYLES | Files: All pages: index.html, products.html, orders.html, login.html, support.html */
-/* 1. GENERAL WEBSITE STYLES */
 
 /* This makes element width and height calculations easier by including padding and borders. */
 * {
@@ -13,7 +11,7 @@ body {
     background-color: #ffffff;
     line-height: 1.6;
 }
-/* 7. SHARED BUTTONS AND ACCESSIBILITY */
+/*  SHARED BUTTONS AND ACCESSIBILITY */
 
 /* This highlights the message shown when there are no orders to display. */
 .no-orders-message {
@@ -29,7 +27,7 @@ body {
 }
 
 /* HEADER AND NAVIGATION | Files: All pages: index.html, products.html, orders.html, login.html, support.html */
-/* 2. HEADER AND NAVIGATION */
+/* HEADER AND NAVIGATION */
 
 /* This controls how the yellow announcement strip at the top of each page. */
 .top-bar {
@@ -123,7 +121,7 @@ body {
 }
 
 /* HOMEPAGE | Files: index.html */
-/* 3. HOMEPAGE */
+/* HOMEPAGE */
 
 /* This controls the width, position, and spacing of the homepage introduction. */
 .intro {
@@ -266,7 +264,7 @@ body {
 }
 
 /* ORDERS AND LOGIN PAGES | Files: orders.html and login.html */
-/* 4. ORDERS AND LOGIN PAGES */
+/* ORDERS AND LOGIN PAGES */
 
 .orders-content,
 /* This controls how the login-content section or elements. */
@@ -430,7 +428,7 @@ body {
 }
 
 /* PRODUCTS PAGE | Files: products.html */
-/* 5. PRODUCTS PAGE */
+/*  PRODUCTS PAGE */
 
 /* This sets the maximum width and outer spacing of the Products page. */
 .products-page {
@@ -567,7 +565,7 @@ body {
 }
 
 /* SUPPORT PAGE | Files: support.html */
-/* 6. SUPPORT PAGE */
+/* SUPPORT PAGE */
 
 /* This creates the centered support form with a yellow top border. */
 #support-form {
