@@ -1,391 +1,276 @@
-/* GENERAL PAGE SETTINGS - all HTML pages */
+/* GENERAL PAGE STYLES | Used in: All HTML pages */
+/* This applies the same sizing rule to every element and its before/after parts. */
 *,
 *::before,
 *::after {
-    /* Includes padding and borders in the element's total width and height. */
     box-sizing: border-box;
 }
-
+/* This sets the default font, text color, white background, and line spacing for the website. */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    /* Dark gray used for normal page text. */
     color: #171717;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     line-height: 1.6;
 }
-/* HEADER AND NAVIGATION - shared by all HTML pages */
+/* This highlights the message shown when there are no orders. */
+.no-orders-message {
+    margin: 18px 0 0;
+    padding: 18px;
+    background-color: #f5f5f5;
+    border-left: 4px solid #c82026;
+}
+
+/* HEADER AND NAVIGATION | Used in: index.html, products.html, order.html, login.html, request-qoute.html, support.html, product-detail.html */
+/* This styles the yellow strip at the top of the page. */
 .top-bar {
-    /* Kodak yellow. */
     background-color: #ffcc00;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     padding: 8px 5%;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1.5px;
 }
-
+/* This removes the extra space around the text in the yellow strip. */
 .top-bar p {
     margin: 0;
 }
-
+/* This lines up the logo, menu, and account link across the top of the page. */
 .site-header {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Lines items up in the center. */
     align-items: center;
-    /* Places space between items. */
     justify-content: space-between;
-    /* Adds 24 pixels of space between items. */
     gap: 24px;
     padding: 18px 5%;
     border-bottom: 1px solid #e5e5e5;
 }
-
+/* This keeps the K logo and Kodak name together. */
 .brand {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Lines items up in the center. */
     align-items: center;
     gap: 10px;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     text-decoration: none;
-    /* Stops this item from shrinking when space is limited. */
     flex-shrink: 0;
 }
-
+/* This makes the yellow square behind the K. */
 .brand-mark {
-    /* Uses Flexbox while keeping this element inline with nearby content. */
     display: inline-flex;
-    /* Lines items up in the center. */
     align-items: center;
-    /* Centers items along the main direction. */
     justify-content: center;
     width: 42px;
     height: 42px;
-    /* Kodak yellow. */
     background-color: #ffcc00;
     border: 2px solid #111111;
     font-size: 25px;
     font-weight: 900;
 }
-
+/* This sets the size and weight of the Kodak name. */
 .brand-name {
     font-size: 18px;
     font-weight: 900;
     line-height: 1.1;
 }
-
+/* This puts the smaller Business Hub label below the name. */
 .brand-name small {
-    /* Makes this element start on a new line and use the available width. */
     display: block;
     margin-top: 4px;
     font-size: 10px;
     letter-spacing: 1.5px;
 }
-
+/* This places the main menu links next to each other. */
 .navigation {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Lines items up in the center. */
     align-items: center;
-    /* Centers items along the main direction. */
     justify-content: center;
-    /* Adds 24 pixels of space between items. */
     gap: 24px;
 }
-
+/* This gives the menu and footer links a matching style. */
 .navigation a,
 .footer-links a {
-    /* Dark gray used for links and text. */
     color: #333333;
     text-decoration: none;
     font-size: 14px;
 }
-
+/* This turns a menu link red when it is selected or hovered over. */
 .navigation a:hover,
 .navigation a.active {
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
 }
-
+/* This makes the Business Account link look like a button. */
 .account-button {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
     padding: 11px 16px;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     background-color: #111111;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
-    /* Keeps the text on one line instead of wrapping. */
     white-space: nowrap;
 }
-/* Changes the account button when the mouse is over it. */
+/* This changes the account button to red when someone hovers over it. */
 .account-button:hover {
-    /* Kodak red, used for active links and focus outlines. */
     background-color: #c82026;
 }
-/* HOMEPAGE - index.html: heading, introduction, and business tool cards */
+
+/* HOMEPAGE | Used in: index.html */
+/* This controls the width and spacing of the introduction on the home page. */
 .intro {
     max-width: 1000px;
     margin: 0 auto;
     padding: 75px 24px 65px;
 }
-
+/* This styles the small red heading above the main home page title. */
 .small-heading {
     margin: 0 0 12px;
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
 }
-
+/* This sets the size and spacing of the main home page title. */
 .intro h1 {
     margin: 0;
-    /* Uses a responsive heading size that changes with the screen, but stays between 38px and 64px. */
-    font-size: clamp(38px, 6vw, 64px);
+    font-size: 64px;
     line-height: 1.08;
     letter-spacing: -1.5px;
 }
-
+/* This makes the highlighted words in the main title red. */
 .intro h1 span {
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
 }
-
+/* This keeps the home page introduction from getting too wide. */
 .intro-text {
     max-width: 690px;
     margin-top: 22px;
-    /* Medium gray used for paragraph text. */
     color: #555555;
     font-size: 17px;
 }
-
+/* This adds the light gray background behind the business tools. */
 .business-tools {
     padding: 60px 5% 75px;
-    /* Light gray used for section backgrounds and notices. */
     background-color: #f5f5f5;
 }
-
+/* This keeps the section heading and description centered. */
 .section-title {
     max-width: 760px;
     margin: 0 auto 32px;
     text-align: center;
 }
-
+/* This sets the size and spacing of the section heading. */
 .section-title h2 {
     margin: 0;
-    /* Uses a responsive size between 26px and 38px. */
-    font-size: clamp(26px, 4vw, 38px);
+    font-size: 38px;
     line-height: 1.2;
 }
-
+/* This makes the short description under the heading gray. */
 .section-title > p:last-child {
-    /* Medium gray used for paragraph text and labels. */
     color: #666666;
 }
-
+/* This places the four business tool cards in four columns. */
 .tool-grid {
-    /* Uses a grid to arrange items in rows and columns. */
     display: grid;
-    /* Creates four equal columns. minmax lets each column shrink when needed. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    /* Adds 16 pixels of space between items. */
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
 }
-
+/* This sets the layout, spacing, and basic look of each business tool card. */
 .tool-card {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Stacks the items vertically. */
     flex-direction: column;
-    /* Lines items up at the start of the row or column. */
     align-items: flex-start;
     min-height: 230px;
     padding: 24px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     border: 1px solid #e2e2e2;
-    /* Dark gray used for normal page text. */
     color: #171717;
     text-decoration: none;
-    /* Makes the card movement and border color change happen smoothly. */
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
-/* When the mouse is over a tool card, apply the hover styles below. */
+/* This moves a card up slightly and changes its border when someone hovers over it. */
 .tool-card:hover {
-    /* Moves the card up 4 pixels when the mouse is over it. */
     transform: translateY(-4px);
-    /* Kodak red, used for active links and focus outlines. */
     border-color: #c82026;
 }
-
+/* This styles the small number shown on each tool card. */
 .card-number {
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
 }
-
+/* This sets the size and spacing of each tool card heading. */
 .tool-card h3 {
     margin: 18px 0 6px;
     font-size: 20px;
 }
-
+/* This styles the description inside each tool card. */
 .tool-card p {
     margin: 0 0 18px;
-    /* Medium gray used for paragraph text and labels. */
     color: #666666;
     font-size: 14px;
 }
-
+/* This keeps the card link near the bottom of each tool card. */
 .card-link {
     margin-top: auto;
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
     font-size: 13px;
     font-weight: bold;
 }
-/* FOOTER - shared by all HTML pages */
+
+/* FOOTER | Used in: All HTML pages that include the footer */
+/* This creates the dark footer at the bottom of the page. */
 .site-footer {
     padding: 28px 5%;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     background-color: #111111;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
     text-align: center;
 }
-
+/* This lines up the links in the footer and spaces them out. */
 .footer-links {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Moves items to the next line when there is not enough room. */
-    flex-wrap: wrap;
-    /* Centers items along the main direction. */
     justify-content: center;
     gap: 18px;
     margin-bottom: 18px;
 }
-
+/* This makes the footer links white against the dark background. */
 .footer-links a {
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
 }
-
+/* This turns the footer and research links yellow when hovered over. */
 .footer-links a:hover,
 .research-links a:hover {
-    /* Kodak yellow. */
     color: #ffcc00;
 }
-
+/* This keeps the research links and disclaimer text small and easy to read. */
 .research-links,
 .disclaimer {
     margin: 10px 0;
     font-size: 12px;
-    /* Light gray used for footer text. */
     color: #d0d0d0;
 }
-
+/* This makes the research links white. */
 .research-links a {
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
 }
-/* RESPONSIVE HEADER AND HOMEPAGE - all pages and index.html */
-/* Applies the styles below when the screen is 900 pixels wide or smaller. */
-@media (max-width: 900px) {
-    .site-header {
-        /* Moves items to the next line when there is not enough room. */
-        flex-wrap: wrap;
-    }
-    .navigation {
-        order: 3;
-        width: 100%;
-        /* Moves items to the next line when there is not enough room. */
-        flex-wrap: wrap;
-        /* Adds 16 pixels of space between items. */
-        gap: 16px;
-    }
-    .tool-grid {
-        /* Creates two equal columns that can shrink when needed. */
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-/* Applies the styles below when the screen is 560 pixels wide or smaller. */
-@media (max-width: 560px) {
-    .site-header {
-        /* Adds 16 pixels of space between items. */
-        gap: 16px;
-        padding: 16px 5%;
-    }
-    .brand-mark {
-        width: 36px;
-        height: 36px;
-        font-size: 21px;
-    }
-    .brand-name {
-        font-size: 15px;
-    }
-    .account-button {
-        margin-left: auto;
-        padding: 9px 10px;
-        font-size: 12px;
-    }
-    .navigation {
-        /* Starts items at the beginning of the row. */
-        justify-content: flex-start;
-        gap: 14px;
-    }
-    .navigation a {
-        font-size: 13px;
-    }
-    .intro {
-        padding-top: 55px;
-        padding-bottom: 45px;
-    }
-    .intro-text {
-        font-size: 15px;
-    }
-    .business-tools {
-        padding: 45px 5%;
-    }
-    .tool-grid {
-        /* Changes the grid to one column. */
-        grid-template-columns: 1fr;
-    }
-    .tool-card {
-        min-height: 190px;
-    }
-}
-/* SHARED CONTAINERS AND BUTTONS - order.html and login.html */
+
+/* ORDERS PAGE | Used in: order.html */
+/* This keeps the Orders and Login page content centered and at a set width. */
 .orders-content,
 .login-content {
-    /* Uses whichever is smaller: 1100 pixels or 90% of the available width. */
     width: min(1100px, 90%);
     margin: 0 auto;
     padding: 35px 0 65px;
 }
-
+/* This places the Current Orders and Past Orders buttons in a row. */
 .order-buttons {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Moves items to the next line when there is not enough room. */
-    flex-wrap: wrap;
-    /* Centers items along the main direction. */
     justify-content: center;
     gap: 14px;
     margin: 25px 0 35px;
 }
-
+/* This gives the order, login, and sign-up buttons the same yellow style. */
 .order-buttons button,
 .login-button,
 .login-form button,
@@ -393,76 +278,55 @@ body {
     padding: 12px 20px;
     border: 2px solid #111111;
     border-radius: 3px;
-    /* Kodak yellow. */
     background-color: #ffcc00;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     font: inherit;
     font-weight: bold;
-    /* Shows a hand cursor to indicate that the item can be clicked. */
     cursor: pointer;
-    /* Makes the button color and movement change happen smoothly. */
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
+/* This darkens the buttons slightly when someone hovers over them. */
 .order-buttons button:hover,
 .login-button:hover,
 .login-form button:hover,
 .signup-form button:hover {
-    /* Darker yellow used when a button is hovered over. */
     background-color: #e6b800;
-    /* Moves the button up 1 pixel when hovered over. */
     transform: translateY(-1px);
 }
-
+/* This adds an outline so it is easy to see which control is selected with a keyboard. */
 .order-buttons button:focus-visible,
 .login-button:focus-visible,
 .login-form button:focus-visible,
 .signup-form button:focus-visible,
 .login-content input:focus-visible {
     outline: 3px solid #c82026;
-    /* Adds 3 pixels of space between the outline and the element. */
     outline-offset: 3px;
 }
-/* ORDERS PAGE - order.html: tabs, order panels, messages, and table */
+/* This shows which order tab is selected. */
 .order-buttons button.selected {
-    /* Almost black, used for dark backgrounds, text, and borders. */
     background-color: #111111;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
 }
-
+/* This styles the box where order information appears. */
 .order-panel {
     margin: 20px 0;
     padding: 25px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-top: 5px solid #ffcc00;
 }
-
-.no-orders-message {
-    margin: 18px 0 0;
-    padding: 18px;
-    /* Light gray used for section backgrounds and notices. */
-    background-color: #f5f5f5;
-    border-left: 4px solid #c82026;
-}
-
+/* This holds the order table and gives it space above. */
 .order-table-wrapper {
     width: 100%;
-    /* Adds horizontal scrolling if the table is wider than the page area. */
-    overflow-x: auto;
     margin-top: 18px;
 }
-
+/* This makes the order table fill the available width and joins the cell borders. */
 .order-table {
     width: 100%;
     border-collapse: collapse;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
 }
-
+/* This adds space inside each table cell and lines up the text. */
 .order-table th,
 .order-table td {
     padding: 13px 15px;
@@ -470,45 +334,41 @@ body {
     text-align: left;
     vertical-align: top;
 }
-
+/* This gives the table headings a dark background and white text. */
 .order-table th {
-    /* Almost black, used for dark backgrounds, text, and borders. */
     background-color: #111111;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
 }
-/* LOGIN PAGE - login.html: sign-in form, sign-up form, and notice */
+
+/* LOGIN PAGE | Used in: login.html */
+/* This creates the box around the login and sign-up forms. */
 .login-card {
     max-width: 560px;
     margin: 30px auto;
     padding: 30px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-top: 5px solid #ffcc00;
-    /* Adds a soft black shadow. rgba(..., 0.06) means the black is only 6% visible. */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
-
+/* This removes extra space above the form heading. */
 .login-card h2 {
     margin-top: 0;
 }
-
+/* This stacks the form fields and buttons from top to bottom. */
 .login-form,
 .signup-form {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Stacks the items vertically. */
     flex-direction: column;
     gap: 10px;
 }
-
+/* This makes the form labels bold and adds space above them. */
 .login-form label,
 .signup-form label {
     margin-top: 8px;
     font-weight: bold;
 }
-
+/* This sets the width, spacing, and border of the login fields. */
 .login-form input,
 .signup-form input {
     width: 100%;
@@ -517,146 +377,109 @@ body {
     border-radius: 3px;
     font: inherit;
 }
-
+/* This adds space above the login and sign-up buttons. */
 .login-form button,
 .signup-form button {
     margin-top: 16px;
 }
-
+/* This adds space above the link for switching between forms. */
 .login-switch {
     margin-top: 20px;
 }
-
+/* This styles the text link used to switch between login and sign-up. */
 .text-button {
     padding: 0;
     border: 0;
     background: none;
-    /* Kodak red, used for active links and focus outlines. */
     color: #c82026;
     font: inherit;
     font-weight: bold;
     text-decoration: underline;
-    /* Shows a hand cursor to indicate that the item can be clicked. */
     cursor: pointer;
 }
-/* Changes the text button when the mouse is over it. */
+/* This makes the text link a darker red when hovered over. */
 .text-button:hover {
     color: #8f151a;
 }
-
+/* This styles the message shown below the form. */
 .form-message {
     min-height: 1.5em;
     margin-top: 15px;
     font-weight: bold;
 }
-
+/* This highlights the note explaining that the website is a student project. */
 .prototype-notice {
     max-width: 760px;
     margin: 25px auto 0;
     padding: 15px 18px;
-    /* Light gray used for section backgrounds and notices. */
     background-color: #f5f5f5;
     border-left: 4px solid #ffcc00;
     font-size: 14px;
 }
-/* SMALL SCREEN ORDERS AND LOGIN - order.html and login.html */
-/* Applies the styles below when the screen is 560 pixels wide or smaller. */
-@media (max-width: 560px) {
-    .orders-content,
-    .login-content {
-        width: 92%;
-        padding-top: 20px;
-    }
-    .order-panel,
-    .login-card {
-        padding: 18px;
-    }
-    .order-buttons {
-        /* Stacks the items vertically. */
-        flex-direction: column;
-    }
-    .order-buttons button {
-        width: 100%;
-    }
-    .order-table th,
-    .order-table td {
-        padding: 10px;
-    }
-}
-/* PRODUCTS PAGE - products.html: product sections, cards, and buttons */
+
+/* PRODUCTS PAGE | Used in: products.html */
+/* This sets the width and spacing for the Products page. */
 .products-page {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 25px;
 }
-
+/* This centers the heading and introduction at the top of the Products page. */
 .products-intro {
     text-align: center;
     padding: 35px 15px;
 }
-
+/* This sets the size and spacing of the Products page title. */
 .products-intro h1 {
     font-size: 38px;
     margin-bottom: 15px;
 }
-
+/* This keeps the introduction paragraph at a readable width. */
 .products-intro p {
     max-width: 750px;
     margin: 0 auto;
     line-height: 1.7;
 }
-
+/* This adds space between the product sections. */
 .product-section {
     margin-top: 45px;
     margin-bottom: 55px;
-    /* Leaves 30 pixels of space above the section when a link scrolls to it. */
     scroll-margin-top: 30px;
 }
-
+/* This styles the heading for each product section. */
 .product-section h2 {
     font-size: 29px;
     margin-bottom: 10px;
 }
-
+/* This adds space below the product section description. */
 .section-description {
     line-height: 1.6;
     margin-bottom: 25px;
 }
-
+/* This places the product cards in three columns. */
 .product-grid {
-    /* Uses a grid to arrange items in rows and columns. */
     display: grid;
-    /* Creates three equal-width columns. */
     grid-template-columns: repeat(3, 1fr);
-    /* Adds 25 pixels of space between items. */
     gap: 25px;
 }
-
+/* This sets the background, border, spacing, and shadow for each product card. */
 .product-card {
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-radius: 8px;
     padding: 25px;
-    /* Adds a soft black shadow. rgba(..., 0.08) means the black is 8% visible. */
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    /* Makes the card movement and shadow change happen smoothly. */
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-/* When the mouse is over a product card, apply the hover styles below. */
+/* This lifts the product card slightly and makes its shadow stronger. */
 .product-card:hover {
-    /* Moves the product card up 6 pixels when hovered over. */
     transform: translateY(-6px);
-    /* Adds a darker shadow when the product card is hovered over. */
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
-
+/* This styles the small label that shows the product category. */
 .product-type {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
-    /* Pale yellow background for product labels. */
     background-color: #fff1b8;
-    /* Dark gray used for links and text. */
     color: #333333;
     padding: 6px 10px;
     border-radius: 4px;
@@ -664,186 +487,129 @@ body {
     font-weight: bold;
     margin-bottom: 15px;
 }
-
+/* This sets the size and spacing of the product name. */
 .product-card h3 {
     font-size: 21px;
     margin-bottom: 12px;
 }
-
+/* This styles the product description and adds space below it. */
 .product-card p {
     line-height: 1.6;
     margin-bottom: 18px;
 }
-
+/* This makes the View Details link look like a yellow button. */
 .details-button {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
-    /* Yellow used for buttons and highlights. */
     background-color: #f5c400;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     text-decoration: none;
     font-weight: bold;
     padding: 11px 18px;
     border-radius: 4px;
-    /* Makes the button background color change happen smoothly. */
     transition: background-color 0.2s ease;
 }
-/* Changes the details button when the mouse is over it. */
+/* This darkens the View Details button when hovered over. */
 .details-button:hover {
-    /* Darker yellow used when a button is hovered over. */
     background-color: #e0b200;
 }
-
+/* This adds an outline when View Details is selected with a keyboard. */
 .details-button:focus-visible {
     outline: 3px solid #222222;
-    /* Adds 3 pixels of space between the outline and the element. */
     outline-offset: 3px;
 }
-
+/* This styles the Request Quote button. It starts hidden until the product card is hovered over or selected. */
 .quote-button {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
     margin-left: 8px;
-    /* Very dark gray used for text, buttons, and borders. */
     background-color: #222222;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
     padding: 11px 18px;
     border-radius: 4px;
-    /* Makes the quote button transparent. */
     opacity: 0;
-    /* Hides the quote button until the card is hovered over or focused. */
     visibility: hidden;
-    /* Starts the quote button 5 pixels lower. */
     transform: translateY(5px);
-    /* Makes the quote button appear and move smoothly. */
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
-
+/* This shows the Request Quote button when someone hovers over or selects something inside the product card. */
 .product-card:hover .quote-button,
 .product-card:focus-within .quote-button {
-    /* Makes the quote button fully visible. */
     opacity: 1;
-    /* Makes the quote button visible. */
     visibility: visible;
-    /* Moves the quote button back to its normal position. */
     transform: translateY(0);
 }
-/* Changes the quote button when the mouse is over it. */
+/* This changes the Request Quote button color when hovered over. */
 .quote-button:hover {
-    /* Gray used for the quote button hover color. */
     background-color: #444444;
 }
-
+/* This adds an outline when Request Quote is selected with a keyboard. */
 .quote-button:focus-visible {
     outline: 3px solid #f5c400;
-    /* Adds 3 pixels of space between the outline and the element. */
     outline-offset: 3px;
 }
-/* Applies these styles on touchscreens or devices without mouse hover. */
-@media (hover: none) {
-    .quote-button {
-        /* Makes the quote button fully visible. */
-        opacity: 1;
-        /* Makes the quote button visible. */
-        visibility: visible;
-        /* Removes the movement effect. */
-        transform: none;
-        margin-top: 10px;
-        margin-left: 0;
-    }
-}
-
+/* This highlights the note about product availability. */
 .inventory-notice {
-    /* Light gray used for section backgrounds and notices. */
     background-color: #f5f5f5;
     border-left: 5px solid #f5c400;
     padding: 20px;
     margin-top: 25px;
     line-height: 1.6;
 }
-/* Applies the styles below when the screen is 850 pixels wide or smaller. */
-@media (max-width: 850px) {
-    .product-grid {
-        /* Creates two equal-width columns. */
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-/* Applies the styles below when the screen is 550 pixels wide or smaller. */
-@media (max-width: 550px) {
-    .product-grid {
-        /* Changes the grid to one column. */
-        grid-template-columns: 1fr;
-    }
-    .products-intro h1 {
-        font-size: 30px;
-    }
-    .product-section h2 {
-        font-size: 25px;
-    }
-}
-/* REQUEST A QUOTE PAGE - request-qoute.html: quote form and input fields */
+
+/* REQUEST A QUOTE PAGE | Used in: request-qoute.html */
+/* This sets the width and spacing for the Request a Quote page. */
 .quote-page {
     max-width: 850px;
     margin: 40px auto;
     padding: 20px 25px 60px;
 }
-
+/* This adds space below the introduction at the top of the quote page. */
 .quote-intro {
     margin-bottom: 28px;
 }
-
+/* This sets the size and spacing of the quote page title. */
 .quote-intro h1 {
     margin: 0 0 12px;
-    /* Uses a responsive size between 32px and 44px. */
-    font-size: clamp(32px, 4.5vw, 44px);
+    font-size: 44px;
     line-height: 1.15;
 }
-
+/* This styles the last paragraph in the quote page introduction. */
 .quote-intro p:last-child {
     margin: 0;
-    /* Medium gray used for paragraph text. */
     color: #555555;
 }
-
+/* This creates the white form box with a yellow line across the top. */
 .quote-form {
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     padding: 30px;
     border: 1px solid #dddddd;
     border-top: 5px solid #ffcc00;
     border-radius: 4px;
-    /* Adds a soft black shadow. rgba(..., 0.06) means the black is only 6% visible. */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
-
+/* This sets the spacing around the form heading. */
 .quote-form h2 {
     margin: 0 0 10px;
 }
-
+/* This styles the note that explains which fields are required. */
 .required-note {
     margin: 0 0 22px;
     font-size: 13px;
-    /* Medium gray used for paragraph text and labels. */
     color: #666666;
 }
-
+/* This adds space between each question in the quote form. */
 .form-group {
     margin-bottom: 18px;
 }
-
+/* This puts each form label on its own line and makes it bold. */
 .form-group label {
-    /* Makes this element start on a new line and use the available width. */
     display: block;
     margin-bottom: 7px;
     font-weight: bold;
-    /* Very dark gray used for text, buttons, and borders. */
     color: #222222;
 }
-
+/* This gives the quote form fields a matching size and style. */
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -853,101 +619,72 @@ body {
     border-radius: 3px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
-    /* Dark gray used for normal page text. */
     color: #171717;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
 }
-
+/* This gives read-only fields a gray background so they look different from editable fields. */
 .form-group input[readonly] {
-    /* Light gray used for section backgrounds and notices. */
     background-color: #f5f5f5;
-    /* Dark gray used for links and text. */
     color: #333333;
 }
-
+/* This sets the starting height of the message box and lets it be resized vertically. */
 .form-group textarea {
     min-height: 120px;
-    /* Lets the user make the text box taller or shorter. */
     resize: vertical;
 }
-
+/* This styles the Submit Request button. */
 .quote-submit {
     padding: 13px 24px;
     border: 2px solid #111111;
     border-radius: 3px;
-    /* Kodak yellow. */
     background-color: #ffcc00;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     font: inherit;
     font-weight: bold;
-    /* Shows a hand cursor to indicate that the item can be clicked. */
     cursor: pointer;
-    /* Makes the button color and movement change happen smoothly. */
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
+/* This darkens and slightly lifts the Submit Request button when hovered over. */
 .quote-submit:hover {
-    /* Darker yellow used when a button is hovered over. */
     background-color: #e6b800;
-    /* Moves the button up 1 pixel when hovered over. */
     transform: translateY(-1px);
 }
-
+/* This styles the message that appears after a quote request is submitted. */
 .quote-message {
     margin-top: 20px;
     padding: 15px;
     border-radius: 3px;
-    /* Hides this element. */
     display: none;
-    /* Light gray used for section backgrounds and notices. */
     background-color: #f5f5f5;
     border-left: 4px solid #ffcc00;
-    /* Dark gray used for normal page text. */
     color: #171717;
     font-weight: bold;
 }
-/* Applies the styles below when the screen is 600 pixels wide or smaller. */
-@media (max-width: 600px) {
-    .quote-page {
-        margin: 20px auto;
-        padding: 15px 16px 45px;
-    }
-    .quote-form {
-        padding: 20px;
-    }
-    .quote-submit {
-        width: 100%;
-    }
-}
-/* SUPPORT PAGE - support.html: support form, radio options, and reference card */
+
+/* SUPPORT PAGE | Used in: support.html */
+/* This creates the main support form with a yellow line along the top. */
 #support-form {
     max-width: 750px;
     margin: 30px auto;
     padding: 30px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-top: 5px solid #ffcc00;
 }
-
+/* This stacks each support question and its field vertically. */
 .support-form-group {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Stacks the items vertically. */
     flex-direction: column;
     margin-bottom: 22px;
 }
-
+/* This makes the support form labels and option headings bold. */
 .support-form-group > label,
 .support-form-group legend {
     margin-bottom: 8px;
     font-weight: bold;
-    /* Very dark gray used for text, buttons, and borders. */
     color: #222222;
 }
-
+/* This gives the support form text boxes, dropdown, and message box the same style. */
 .support-form-group input[type="text"],
 .support-form-group input[type="email"],
 .support-form-group select,
@@ -958,209 +695,159 @@ body {
     border-radius: 3px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
 }
-
+/* This sets the height of the issue description box and lets it be resized vertically. */
 #issue-description {
     min-height: 280px;
     width: 100%;
-    /* Lets the user make the text box taller or shorter. */
     resize: vertical;
     line-height: 1.6;
 }
-
+/* This styles the character count below the issue description box. */
 #character-count {
-    /* Makes this element start on a new line and use the available width. */
     display: block;
     margin-top: 6px;
-    /* Medium gray used for paragraph text and labels. */
     color: #666666;
     text-align: right;
     font-size: 12px;
 }
-
+/* This highlights the form field someone is currently using. */
 .support-form-group input:focus,
 .support-form-group select:focus,
 .support-form-group textarea:focus {
     outline: 2px solid #ffcc00;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     border-color: #111111;
 }
-
+/* This puts a border around the on-site visit choices. */
 fieldset.support-form-group {
     border: 1px solid #dddddd;
     padding: 18px;
 }
-
+/* This adds space around the on-site visit heading. */
 .support-form-group legend {
     padding: 0 8px;
 }
-
+/* This keeps each radio button next to its label. */
 .support-radio-option {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Lines items up at the start of the row or column. */
     align-items: flex-start;
     gap: 10px;
     margin: 10px 0;
 }
-
+/* This lines up the radio button and gives it the site's red color. */
 .support-radio-option input {
     margin-top: 5px;
-    /* Colors the radio button red. */
     accent-color: #c82026;
 }
-
+/* This shows that the radio button text can be clicked too. */
 .support-radio-option label {
-    /* Shows a hand cursor to indicate that the item can be clicked. */
     cursor: pointer;
-    /* Dark gray used for links and text. */
     color: #333333;
 }
-
+/* This keeps the Submit and Clear buttons together. */
 .support-form-buttons {
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
     gap: 12px;
-    /* Moves items to the next line when there is not enough room. */
-    flex-wrap: wrap;
     margin-top: 25px;
 }
-
+/* This styles the buttons at the bottom of the support form. */
 .support-form-buttons button {
     padding: 13px 20px;
-    /* Kodak yellow. */
     background-color: #ffcc00;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
     border: 2px solid #111111;
     font-size: 14px;
     font-weight: bold;
-    /* Shows a hand cursor to indicate that the item can be clicked. */
     cursor: pointer;
 }
-/* Changes support form buttons when the mouse is over them. */
+/* This darkens a support form button when hovered over. */
 .support-form-buttons button:hover {
-    /* Darker yellow used when a button is hovered over. */
     background-color: #e6b800;
 }
-
+/* This keeps the Clear button white so it looks different from Submit. */
 .support-form-buttons .reset-button {
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background-color: #ffffff;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     color: #111111;
 }
-
+/* This changes the Clear button background when hovered over. */
 .support-form-buttons .reset-button:hover {
-    /* Very light gray used for the reset button hover. */
     background-color: #eeeeee;
 }
-
+/* This styles the message shown after the support form is submitted. */
 #support-message {
     margin-top: 20px;
     font-weight: bold;
     line-height: 1.6;
 }
-
+/* This creates the dark box that shows the support reference number. */
 .support-reference {
     max-width: 750px;
     margin: 35px auto 0;
     padding: 25px;
     text-align: center;
-    /* Almost black, used for dark backgrounds, text, and borders. */
     background-color: #111111;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     color: #ffffff;
     border-bottom: 5px solid #ffcc00;
 }
-
+/* This controls the spacing around the text in the reference box. */
 .support-reference p {
     margin: 5px 0;
 }
-
+/* This makes the reference number large and yellow. */
 .support-reference h3 {
     margin: 10px 0;
-    /* Kodak yellow. */
     color: #ffcc00;
     font-size: 30px;
     letter-spacing: 3px;
 }
-/* Applies the styles below when the screen is 560 pixels wide or smaller. */
-@media (max-width: 560px) {
-    #support-form {
-        padding: 20px;
-    }
-    .support-form-buttons {
-        /* Stacks the items vertically. */
-        flex-direction: column;
-    }
-    .support-form-buttons button {
-        width: 100%;
-    }
-    .support-reference {
-        padding: 20px 12px;
-    }
-}
-/* PRODUCT DETAILS PAGE - product-detail.html: product image and information */
+
+/* PRODUCT DETAILS PAGE | Used in: product-detail.html */
+/* This sets the width and spacing for the product details page. */
 .detail-page {
     max-width: 1150px;
     margin: 45px auto;
     padding: 0 25px;
 }
-
+/* This styles the small breadcrumb trail above the product details. */
 .detail-breadcrumb {
     margin-bottom: 25px;
     color: #666;
     font-size: 14px;
 }
-
+/* This styles the links in the breadcrumb trail. */
 .detail-breadcrumb a {
-    /* Blue used for links and buttons on the product details page. */
     color: #005a9c;
     text-decoration: none;
 }
-
+/* This places the product image and its information in two columns. */
 .product-detail-layout {
-    /* Uses a grid to arrange items in rows and columns. */
     display: grid;
-    /* Creates two equal-width columns. */
     grid-template-columns: 1fr 1fr;
-    /* Adds 45 pixels of space between items. */
     gap: 45px;
-    /* Lines items up at the start of the row or column. */
     align-items: start;
 }
-
+/* This creates the light gray box behind the product image and centers the image. */
 .detail-image-container {
-    /* Light gray used for section backgrounds and notices. */
     background: #f5f5f5;
     border-radius: 10px;
     padding: 20px;
     min-height: 350px;
-    /* Uses Flexbox to line up items in a row or column. */
     display: flex;
-    /* Lines items up in the center. */
     align-items: center;
-    /* Centers items along the main direction. */
     justify-content: center;
 }
-
+/* This keeps the full product image inside its box without cutting it off. */
 .detail-image-container img {
     width: 100%;
     max-height: 430px;
-    /* Fits the full image inside its box without cutting it off. */
     object-fit: contain;
     border-radius: 6px;
 }
-
+/* This styles the small label showing the product category. */
 .detail-category {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
-    /* Pale yellow background for the product category label. */
     background: #fff0c2;
-    /* Dark brown text on the pale yellow category label. */
     color: #684c00;
     padding: 7px 13px;
     border-radius: 20px;
@@ -1168,30 +855,28 @@ fieldset.support-form-group {
     font-weight: bold;
     margin-bottom: 15px;
 }
-
+/* This styles the product name on the details page. */
 .detail-information h1 {
     font-size: 32px;
     margin: 0 0 15px;
     color: #222;
 }
-
+/* This styles the short description next to the product image. */
 .detail-short-description {
     color: #555;
     font-size: 17px;
     line-height: 1.7;
     margin-bottom: 20px;
 }
-
+/* This styles the note about product availability. */
 .availability-note {
     color: #555;
     font-size: 14px;
     margin: 15px 0 25px;
 }
-
+/* This makes the quote link look like a blue button on the product details page. */
 .detail-quote-button {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
-    /* Blue used for links and buttons on the product details page. */
     background: #005a9c;
     color: white;
     padding: 14px 25px;
@@ -1200,107 +885,82 @@ fieldset.support-form-group {
     font-weight: bold;
     margin-top: 10px;
 }
-/* Changes the product quote button when the mouse is over it. */
+/* This darkens the blue quote button when hovered over. */
 .detail-quote-button:hover {
-    /* Darker blue used when the product details button is hovered over. */
     background: #003f70;
 }
-
+/* This creates the white box containing the full product description. */
 .detail-description-section {
     margin-top: 45px;
     padding: 30px;
-    /* White, used for page backgrounds and text on dark backgrounds. */
     background: #ffffff;
     border-radius: 10px;
-    /* Adds a soft black shadow. rgba(..., 0.06) means the black is only 6% visible. */
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
-
+/* This styles the heading in the product description box. */
 .detail-description-section h2 {
     margin-top: 0;
     margin-bottom: 15px;
     color: #222;
 }
-
+/* This sets the line spacing and color for the product description. */
 .detail-description-section p {
     line-height: 1.8;
     color: #555;
 }
-
+/* This spaces out the list of product details or uses. */
 .detail-description-section ul {
     line-height: 2;
     color: #555;
     padding-left: 22px;
 }
-
+/* This adds space above the product applications section. */
 .detail-applications {
     margin-top: 30px;
 }
-
+/* This adds space above the product source information. */
 .detail-source {
     margin-top: 25px;
     font-size: 14px;
 }
-
+/* This colors the source links blue. */
 .detail-source a {
-    /* Blue used for links and buttons on the product details page. */
     color: #005a9c;
 }
-
+/* This styles the small disclaimer at the bottom of the product details. */
 .detail-disclaimer {
     margin-top: 25px;
     color: #777;
     font-size: 13px;
     line-height: 1.6;
 }
-
+/* This styles the link that takes visitors back to the Products page. */
 .back-products {
-    /* Lets the element sit inline while still allowing width, height, and spacing. */
     display: inline-block;
     margin-top: 30px;
-    /* Blue used for links and buttons on the product details page. */
     color: #005a9c;
     text-decoration: none;
     font-weight: bold;
 }
-
+/* This styles the message shown when a product cannot be found. */
 .product-not-found {
     padding: 40px;
     text-align: center;
-    /* Light gray used for section backgrounds and notices. */
     background: #f5f5f5;
     border-radius: 10px;
 }
-/* Applies the styles below when the screen is 750 pixels wide or smaller. */
-@media (max-width: 750px) {
-    .product-detail-layout {
-        /* Changes the grid to one column. */
-        grid-template-columns: 1fr;
-        /* Adds 25 pixels of space between items. */
-        gap: 25px;
-    }
-    .detail-information h1 {
-        font-size: 26px;
-    }
-    .detail-image-container {
-        min-height: 250px;
-    }
-    .detail-description-section {
-        padding: 20px;
-    }
-}
-/* SHARED ACCESSIBILITY SETTINGS - all HTML pages: hidden items and keyboard focus */
-/* Selects elements that have the hidden attribute in the HTML. */
+
+/* SHARED ACCESSIBILITY | Used in: All HTML pages */
+/* This hides an element when the HTML gives it the hidden attribute. */
 [hidden] {
     display: none !important;
 }
-
+/* This adds an outline when someone uses the keyboard to move to a button, link, or form field. */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
     outline: 3px solid #c82026;
-    /* Adds 3 pixels of space between the outline and the element. */
     outline-offset: 3px;
 }
