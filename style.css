@@ -1,9 +1,11 @@
 *,
 *::before,
+/* *::after: Controls the *::after element so padding and borders stay inside the element's width. */
 *::after {
     box-sizing: border-box;
 }
 
+/* body: Controls the overall page text, colors, and default spacing. It adds space outside the element; sets the text color; sets the background color. */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -12,7 +14,7 @@ body {
     line-height: 1.6;
 }
 
-/* Top Yellow Banner */
+/* .top-bar: Controls the thin yellow bar at the top of the page. It sets the background color; sets the text color; adds space inside the element. */
 .top-bar {
     background-color: #ffcc00;
     color: #111111;
@@ -22,11 +24,12 @@ body {
     letter-spacing: 1.5px;
 }
 
+/* .top-bar p: Controls the p element. It adds space outside the element. */
 .top-bar p {
     margin: 0;
 }
 
-/* Header & Navigation */
+/* .site-header: Controls the header row that holds the logo, navigation, and account link. It uses flexbox to line items up; centers items across the other direction; pushes items to opposite sides. */
 .site-header {
     display: flex;
     align-items: center;
@@ -36,6 +39,7 @@ body {
     border-bottom: 1px solid #e5e5e5;
 }
 
+/* .brand: Controls the logo and business name area. It uses flexbox to line items up; centers items across the other direction; sets the space between items. */
 .brand {
     display: flex;
     align-items: center;
@@ -45,6 +49,7 @@ body {
     flex-shrink: 0;
 }
 
+/* .brand-mark: Controls the yellow logo box. It centers items across the other direction; sets the background color; adds a border or divider. */
 .brand-mark {
     display: inline-flex;
     align-items: center;
@@ -57,12 +62,14 @@ body {
     font-weight: 900;
 }
 
+/* .brand-name: Controls the business name text. It sets the text size; controls the space between lines of text. */
 .brand-name {
     font-size: 18px;
     font-weight: 900;
     line-height: 1.1;
 }
 
+/* .brand-name small: Controls the small element. It sets the text size. */
 .brand-name small {
     display: block;
     margin-top: 4px;
@@ -70,6 +77,7 @@ body {
     letter-spacing: 1.5px;
 }
 
+/* .navigation: Controls the main navigation links. It uses flexbox to line items up; centers items across the other direction; sets the space between items. */
 .navigation {
     display: flex;
     align-items: center;
@@ -78,6 +86,7 @@ body {
 }
 
 .navigation a,
+/* .footer-links a: Controls the navigation and footer link elements. It sets the text color; sets the text size. */
 .footer-links a {
     color: #333333;
     text-decoration: none;
@@ -85,10 +94,12 @@ body {
 }
 
 .navigation a:hover,
+/* .navigation a.active: Controls the active and hovered navigation links. It sets the text color. */
 .navigation a.active {
     color: #c82026;
 }
 
+/* .account-button: Controls the account button. It adds space inside the element; sets the background color; sets the text color. */
 .account-button {
     display: inline-block;
     padding: 11px 16px;
@@ -100,17 +111,19 @@ body {
     white-space: nowrap;
 }
 
+/* .account-button:hover: Controls the account button on hover. It sets the background color. */
 .account-button:hover {
     background-color: #c82026;
 }
 
-/* Shared Page Intro (Used across Home, Login, Orders, Products, Quote, Support) */
+/* .intro: Controls the main introduction area at the top of each page. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
 .intro {
     max-width: 1000px;
     margin: 0 auto;
     padding: 65px 24px 50px;
 }
 
+/* .small-heading: Controls the small red heading above a section title. It adds space outside the element; sets the text color; sets the text size. */
 .small-heading {
     margin: 0 0 12px;
     color: #c82026;
@@ -119,17 +132,21 @@ body {
     letter-spacing: 2px;
 }
 
+/* .intro h1: Controls the h1 element. It adds space outside the element; uses clamp() so the text size can grow or shrink within set limits; controls the space between lines of text. */
 .intro h1 {
     margin: 0;
+    /* clamp() lets this value change with screen size but keeps it between the minimum and maximum shown. */
     font-size: clamp(38px, 6vw, 64px);
     line-height: 1.08;
     letter-spacing: -1.5px;
 }
 
+/* .intro h1 span: Controls the span element. It sets the text color. */
 .intro h1 span {
     color: #c82026;
 }
 
+/* .intro-text: Controls the intro text element. It keeps the content from becoming too wide; sets the text color; sets the text size. */
 .intro-text {
     max-width: 690px;
     margin-top: 22px;
@@ -137,37 +154,44 @@ body {
     font-size: 17px;
 }
 
-/* Shared Gray Section Background */
+/* .business-tools: Controls the section that contains the business tool cards and main page content. It adds space inside the element; sets the background color. */
 .business-tools {
     padding: 60px 5% 75px;
     background-color: #f5f5f5;
 }
 
+/* .section-title: Controls the heading and description for a section. It keeps the content from becoming too wide; uses auto margins to center the content; aligns the text. */
 .section-title {
     max-width: 760px;
     margin: 0 auto 32px;
     text-align: center;
 }
 
+/* .section-title h2: Controls the h2 element. It adds space outside the element; uses clamp() so the text size can grow or shrink within set limits; controls the space between lines of text. */
 .section-title h2 {
     margin: 0;
+    /* clamp() lets this value change with screen size but keeps it between the minimum and maximum shown. */
     font-size: clamp(26px, 4vw, 38px);
     line-height: 1.2;
 }
 
+/* .section-title > p:last-child: Controls the p:last-child element. It sets the text color. */
 .section-title > p:last-child {
     color: #666666;
 }
 
-/* Home Page Tool Grid */
+/* .tool-grid: Controls the grid that arranges the tool cards in columns. It uses a grid to arrange items; uses repeat() to make equal columns and minmax() to keep columns from getting too narrow; sets the space between items. */
 .tool-grid {
     display: grid;
+    /* repeat() creates the same column pattern more than once. */
+    /* minmax() sets a minimum and maximum size for each grid column. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
+/* .tool-card: Controls each clickable tool card. It uses flexbox to line items up; stacks its items vertically; adds space inside the element. */
 .tool-card {
     display: flex;
     flex-direction: column;
@@ -181,11 +205,14 @@ body {
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+/* .tool-card:hover: Controls each clickable tool card on hover. It moves the element slightly up; adds a border or divider. */
 .tool-card:hover {
+    /* translateY() moves the element up or down without changing the space it takes up. */
     transform: translateY(-4px);
     border-color: #c82026;
 }
 
+/* .card-number: Controls the small number shown on a card. It sets the text color; sets the text size. */
 .card-number {
     color: #c82026;
     font-size: 12px;
@@ -193,17 +220,20 @@ body {
     letter-spacing: 1px;
 }
 
+/* .tool-card h3: Controls the h3 element. It adds space outside the element; sets the text size. */
 .tool-card h3 {
     margin: 18px 0 6px;
     font-size: 20px;
 }
 
+/* .tool-card p: Controls the p element. It adds space outside the element; sets the text color; sets the text size. */
 .tool-card p {
     margin: 0 0 18px;
     color: #666666;
     font-size: 14px;
 }
 
+/* .card-link: Controls the link text at the bottom of a card. It sets the text color; sets the text size. */
 .card-link {
     margin-top: auto;
     color: #c82026;
@@ -211,7 +241,7 @@ body {
     font-weight: bold;
 }
 
-/* Shared Yellow Action Buttons (Login, Orders, Quote, Support, Products) */
+/* Shared Yellow Action Buttons: Controls the primary yellow buttons across Orders, Login, Quote, Support, and Products pages. */
 .order-buttons button,
 .login-button,
 .login-form button,
@@ -234,6 +264,7 @@ body {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Shared Yellow Action Buttons Hover: Darkens the button background and moves it slightly up when hovered. */
 .order-buttons button:hover,
 .login-button:hover,
 .login-form button:hover,
@@ -243,15 +274,17 @@ body {
 .details-button:hover,
 .detail-quote-button:hover {
     background-color: #e6b800;
+    /* translateY() moves the element up or down without changing the space it takes up. */
     transform: translateY(-1px);
 }
 
+/* .order-buttons button.selected: Controls the active selected tab button on the orders page. It sets the background color; sets the text color. */
 .order-buttons button.selected {
     background-color: #111111;
     color: #ffffff;
 }
 
-/* Shared White Content Cards with Yellow Top Border (Orders, Login, Quote, Support) */
+/* Shared White Content Cards: Controls the bordered white containers with the yellow top accent across Orders, Login, Quote, and Support pages. */
 .order-panel,
 .login-card,
 .quote-form,
@@ -261,9 +294,11 @@ body {
     border-top: 5px solid #ffcc00;
     border-radius: 3px;
     padding: 30px;
+    /* rgba() sets a color with transparency; the last number controls how see-through it is. */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
+/* Centers the Login, Quote, and Support form cards and limits their maximum width. */
 .login-card,
 .quote-form,
 #support-form {
@@ -271,12 +306,13 @@ body {
     margin: 30px auto;
 }
 
+/* Removes extra top margin from headings inside login and quote cards. */
 .login-card h2,
 .quote-form h2 {
     margin-top: 0;
 }
 
-/* Shared Form Labels & Inputs (Login, Quote, Support) */
+/* Shared Form Layout: Stacks form elements vertically with consistent spacing. */
 .login-form,
 .signup-form,
 .support-form-group {
@@ -285,11 +321,13 @@ body {
     gap: 8px;
 }
 
+/* .form-group and .support-form-group: Adds vertical spacing between form fields. */
 .form-group,
 .support-form-group {
     margin-bottom: 18px;
 }
 
+/* Shared Form Labels & Legends: Styles field labels consistently across all forms. */
 .login-form label,
 .signup-form label,
 .form-group label,
@@ -301,6 +339,7 @@ body {
     color: #222222;
 }
 
+/* Shared Form Inputs, Selects, and Textareas: Makes form controls full width with consistent padding and borders. */
 .login-form input,
 .signup-form input,
 .form-group input,
@@ -320,18 +359,20 @@ body {
     background-color: #ffffff;
 }
 
+/* .form-group input[readonly]: Controls read-only form fields such as the auto-filled product name. It sets the background color; sets the text color. */
 .form-group input[readonly] {
     background-color: #f5f5f5;
     color: #333333;
 }
 
+/* .form-group textarea and #issue-description: Controls multi-line text boxes and allows vertical resizing. */
 .form-group textarea,
 #issue-description {
     min-height: 150px;
     resize: vertical;
 }
 
-/* Shared Callout / Notice Boxes */
+/* Shared Callout & Notice Boxes: Controls the light gray notice boxes with a yellow left border across pages. */
 .prototype-notice,
 .inventory-notice,
 .quote-message {
@@ -343,6 +384,7 @@ body {
     font-size: 14px;
 }
 
+/* .no-orders-message: Controls the empty orders alert box. It adds space outside the element; adds space inside the element; sets the background color. */
 .no-orders-message {
     margin: 18px 0 0;
     padding: 18px;
@@ -350,14 +392,16 @@ body {
     border-left: 4px solid #c82026;
 }
 
-/* Orders Page Specifics */
+/* .orders-content and .login-content: Centers page containers and limits their width. */
 .orders-content,
 .login-content {
+    /* min() chooses the smaller of the listed values, so the content stays within the page width. */
     width: min(1100px, 90%);
     margin: 0 auto;
     padding: 35px 0 65px;
 }
 
+/* .order-buttons: Controls the container for order toggle and account option buttons. It uses flexbox to line items up; sets the space between items; adds space outside the element. */
 .order-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -366,12 +410,14 @@ body {
     margin: 25px 0 35px;
 }
 
+/* .order-table-wrapper: Controls the scrollable container around order tables. It makes the element fill the available width. */
 .order-table-wrapper {
     width: 100%;
     overflow-x: auto;
     margin-top: 18px;
 }
 
+/* .order-table: Controls the order table element. It makes the element fill the available width; adds a border or divider; sets the background color. */
 .order-table {
     width: 100%;
     border-collapse: collapse;
@@ -379,6 +425,7 @@ body {
 }
 
 .order-table th,
+/* .order-table td: Controls the table header and data cells. It adds space inside the element; adds a border or divider; aligns the text. */
 .order-table td {
     padding: 13px 15px;
     border: 1px solid #dddddd;
@@ -386,16 +433,18 @@ body {
     vertical-align: top;
 }
 
+/* .order-table th: Controls the th element. It sets the background color; sets the text color. */
 .order-table th {
     background-color: #111111;
     color: #ffffff;
 }
 
-/* Login Page Specifics */
+/* .login-switch: Controls the text container for switching between login and sign-up forms. */
 .login-switch {
     margin-top: 20px;
 }
 
+/* .text-button: Controls inline text links styled as buttons. It adds space inside the element; removes borders; sets the text color. */
 .text-button {
     padding: 0;
     border: 0;
@@ -407,10 +456,12 @@ body {
     cursor: pointer;
 }
 
+/* .text-button:hover: Controls the text button on hover. It sets the text color. */
 .text-button:hover {
     color: #8f151a;
 }
 
+/* .form-message and #support-message: Controls status messages shown after submitting forms. */
 .form-message,
 #support-message {
     min-height: 1.5em;
@@ -418,24 +469,27 @@ body {
     font-weight: bold;
 }
 
-/* Quote & Support Page Specifics */
+/* .quote-page: Controls the request-a-quote page area. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
 .quote-page {
     max-width: 1000px;
     margin: 0 auto 40px;
     padding: 0 24px 60px;
 }
 
+/* .required-note: Controls the required field note above forms. It adds space outside the element; sets the text size; sets the text color. */
 .required-note {
     margin: 0 0 22px;
     font-size: 13px;
     color: #666666;
 }
 
+/* .quote-message: Hides the quote status message until JavaScript displays it. */
 .quote-message {
     display: none;
     font-weight: bold;
 }
 
+/* #character-count: Controls the character counter below the support description box. It sets the text color; aligns the text; sets the text size. */
 #character-count {
     display: block;
     margin-top: 4px;
@@ -444,11 +498,13 @@ body {
     font-size: 12px;
 }
 
+/* fieldset.support-form-group: Controls the fieldset container around radio options. It adds a border or divider; adds space inside the element. */
 fieldset.support-form-group {
     border: 1px solid #dddddd;
     padding: 18px;
 }
 
+/* .support-radio-option: Controls one radio-button choice in the support form. It uses flexbox to line items up; sets the space between items; adds space outside the element. */
 .support-radio-option {
     display: flex;
     align-items: flex-start;
@@ -456,11 +512,13 @@ fieldset.support-form-group {
     margin: 6px 0;
 }
 
+/* .support-radio-option input: Controls the radio input button alignment and accent color. */
 .support-radio-option input {
     margin-top: 5px;
     accent-color: #c82026;
 }
 
+/* .support-form-buttons: Controls the buttons at the bottom of the support form. It uses flexbox to line items up; sets the space between items. */
 .support-form-buttons {
     display: flex;
     gap: 12px;
@@ -468,15 +526,18 @@ fieldset.support-form-group {
     margin-top: 25px;
 }
 
+/* .support-form-buttons .reset-button: Controls the clear/reset button element. It sets the background color; sets the text color. */
 .support-form-buttons .reset-button {
     background-color: #ffffff;
     color: #111111;
 }
 
+/* .support-form-buttons .reset-button:hover: Controls the reset button on hover. It sets the background color. */
 .support-form-buttons .reset-button:hover {
     background-color: #eeeeee;
 }
 
+/* .support-reference: Controls the contact/reference information box on the support page. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
 .support-reference {
     max-width: 750px;
     margin: 35px auto 0;
@@ -487,10 +548,12 @@ fieldset.support-form-group {
     border-bottom: 5px solid #ffcc00;
 }
 
+/* .support-reference p: Controls the p element. It adds space outside the element. */
 .support-reference p {
     margin: 5px 0;
 }
 
+/* .support-reference h3: Controls the h3 element. It adds space outside the element; sets the text color; sets the text size. */
 .support-reference h3 {
     margin: 10px 0;
     color: #ffcc00;
@@ -498,40 +561,47 @@ fieldset.support-form-group {
     letter-spacing: 3px;
 }
 
-/* Products Page */
+/* .products-page: Controls the products page container. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
 .products-page {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 25px 60px;
 }
 
+/* .products-page .intro: Aligns the products intro section with the width of the product grids below it. */
 .products-page .intro {
     padding-left: 0;
     padding-right: 0;
     max-width: 1200px;
 }
 
+/* .product-section: Controls each category section on the products page. */
 .product-section {
     margin-top: 35px;
     margin-bottom: 55px;
 }
 
+/* .product-section h2: Controls the category heading size. */
 .product-section h2 {
     font-size: 29px;
     margin-bottom: 10px;
 }
 
+/* .section-description: Controls the category description text below the heading. */
 .section-description {
     margin-bottom: 25px;
     color: #555555;
 }
 
+/* .product-grid: Controls the product grid element. It uses a grid to arrange items; shares the available space between columns; sets the space between items. */
 .product-grid {
     display: grid;
+    /* repeat() creates the same column pattern more than once. */
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
+/* .product-card: Controls each product card element. It sets the background color; adds a border or divider; adds space inside the element. */
 .product-card {
     display: flex;
     flex-direction: column;
@@ -541,15 +611,19 @@ fieldset.support-form-group {
     border-top: 4px solid #ffcc00;
     border-radius: 4px;
     padding: 25px;
+    /* rgba() sets a color with transparency; the last number controls how see-through it is. */
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+/* .product-card:hover: Controls the product card on hover. It moves the element slightly up and highlights the border. */
 .product-card:hover {
+    /* translateY() moves the element up or down without changing the space it takes up. */
     transform: translateY(-4px);
     border-color: #c82026;
 }
 
+/* .product-type and .detail-category: Controls the yellow category badge on product cards and detail pages. */
 .product-type,
 .detail-category {
     display: inline-block;
@@ -562,33 +636,38 @@ fieldset.support-form-group {
     margin-bottom: 15px;
 }
 
+/* .product-card h3: Controls the product title inside each card. */
 .product-card h3 {
     font-size: 21px;
     margin: 0 0 12px;
 }
 
+/* .product-card p: Controls the product summary text inside each card. */
 .product-card p {
     margin: 0 0 20px;
     color: #555555;
 }
 
+/* .product-card .details-button: Pushes the View Details button to the bottom of each card so buttons align evenly. */
 .product-card .details-button {
     margin-top: auto;
 }
 
-/* Product Detail Page */
+/* .detail-page: Controls the product details page area. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
 .detail-page {
     max-width: 1150px;
     margin: 45px auto;
     padding: 0 25px;
 }
 
+/* .detail-breadcrumb: Controls the small navigation trail above the product details. It sets the text color; sets the text size. */
 .detail-breadcrumb {
     margin-bottom: 25px;
     color: #666666;
     font-size: 14px;
 }
 
+/* Shared Detail Links: Styles breadcrumb links, official source links, and the back link consistently in Kodak red. */
 .detail-breadcrumb a,
 .detail-source a,
 .back-products {
@@ -597,12 +676,14 @@ fieldset.support-form-group {
     font-weight: bold;
 }
 
+/* Adds underline on hover for product detail links. */
 .detail-breadcrumb a:hover,
 .detail-source a:hover,
 .back-products:hover {
     text-decoration: underline;
 }
 
+/* .product-detail-layout: Controls the layout that places the product image beside its details. It uses a grid to arrange items; shares the available space between columns; sets the space between items. */
 .product-detail-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -610,6 +691,7 @@ fieldset.support-form-group {
     align-items: start;
 }
 
+/* .detail-image-container: Controls the box that holds the product image. It sets the background color; adds a border or divider; adds space inside the element. */
 .detail-image-container {
     background: #f5f5f5;
     border: 1px solid #e2e2e2;
@@ -621,29 +703,34 @@ fieldset.support-form-group {
     justify-content: center;
 }
 
+/* .detail-image-container img: Controls the img element. It makes the element fill the available width; keeps the full image visible without stretching it. */
 .detail-image-container img {
     width: 100%;
     max-height: 430px;
     object-fit: contain;
 }
 
+/* .detail-information h1: Controls the product title on the detail page. */
 .detail-information h1 {
     font-size: 32px;
     margin: 0 0 15px;
 }
 
+/* .detail-short-description: Controls the short product summary on the detail page. */
 .detail-short-description {
     color: #555555;
     font-size: 17px;
     margin-bottom: 20px;
 }
 
+/* .availability-note: Controls the product availability note. It sets the text color; sets the text size; adds space outside the element. */
 .availability-note {
     color: #555555;
     font-size: 14px;
     margin: 15px 0 25px;
 }
 
+/* .detail-description-section: Controls the longer product description section. It adds space inside the element; sets the background color; adds a border or divider. */
 .detail-description-section {
     margin-top: 45px;
     padding: 30px;
@@ -653,26 +740,31 @@ fieldset.support-form-group {
     border-radius: 4px;
 }
 
+/* .detail-description-section h2: Removes extra top margin from the section heading. */
 .detail-description-section h2 {
     margin-top: 0;
 }
 
+/* .detail-source: Controls the official product source link container. */
 .detail-source {
     margin-top: 25px;
     font-size: 14px;
 }
 
+/* .detail-disclaimer: Controls the sample price disclaimer text. */
 .detail-disclaimer {
     margin-top: 25px;
     color: #777777;
     font-size: 13px;
 }
 
+/* .back-products: Controls the link that returns to the products page. */
 .back-products {
     display: inline-block;
     margin-top: 30px;
 }
 
+/* .product-not-found: Controls the message shown when a product cannot be found. It adds space inside the element; aligns the text; sets the background color. */
 .product-not-found {
     padding: 40px;
     text-align: center;
@@ -680,7 +772,7 @@ fieldset.support-form-group {
     border-radius: 6px;
 }
 
-/* Footer */
+/* .site-footer: Controls the dark footer at the bottom of the page. It adds space inside the element; sets the background color; sets the text color. */
 .site-footer {
     padding: 28px 5%;
     background-color: #111111;
@@ -688,6 +780,7 @@ fieldset.support-form-group {
     text-align: center;
 }
 
+/* .footer-links: Controls the group of links in the footer. It uses flexbox to line items up; sets the space between items. */
 .footer-links {
     display: flex;
     flex-wrap: wrap;
@@ -696,28 +789,32 @@ fieldset.support-form-group {
     margin-bottom: 18px;
 }
 
+/* .footer-links a and .research-links a: Controls the footer link colors. */
 .footer-links a,
 .research-links a {
     color: #ffffff;
 }
 
+/* Highlights footer and research links in yellow when hovered. */
 .footer-links a:hover,
 .research-links a:hover {
     color: #ffcc00;
 }
 
 .research-links,
+/* .disclaimer: Controls the small disclaimer and research text in the footer. */
 .disclaimer {
     margin: 10px 0;
     font-size: 12px;
     color: #d0d0d0;
 }
 
-/* Accessibility */
+/* [hidden]: Ensures elements with the hidden attribute stay hidden even when display flex or grid is applied. */
 [hidden] {
     display: none !important;
 }
 
+/* Accessibility Focus Outline: Adds a visible red outline when navigating interactive elements with a keyboard. */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -727,12 +824,14 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* Responsive Breakpoints */
+/* These styles apply only at tablet screen sizes (900px and below). */
 @media (max-width: 900px) {
+    /* .site-header: Allows header items to wrap onto multiple lines on smaller screens. */
     .site-header {
         flex-wrap: wrap;
     }
 
+    /* .navigation: Moves navigation links below the logo and account button on tablet screens. */
     .navigation {
         order: 3;
         width: 100%;
@@ -740,57 +839,71 @@ a:focus-visible {
         gap: 16px;
     }
 
+    /* .tool-grid and .product-grid: Switches card grids from 3 columns to 2 columns on tablet screens. */
     .tool-grid,
     .product-grid {
+        /* repeat() creates the same column pattern more than once. */
+        /* minmax() sets a minimum and maximum size for each grid column. */
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* These styles apply only at medium-small screen sizes (750px and below). */
 @media (max-width: 750px) {
+    /* .product-detail-layout: Stacks the product image above the product details on smaller screens. */
     .product-detail-layout {
         grid-template-columns: 1fr;
         gap: 25px;
     }
 }
 
+/* These styles apply only at mobile screen sizes (560px and below). */
 @media (max-width: 560px) {
+    /* .brand-mark: Shrinks the yellow logo box slightly for mobile screens. */
     .brand-mark {
         width: 36px;
         height: 36px;
         font-size: 21px;
     }
 
+    /* .brand-name: Reduces the logo title size for mobile screens. */
     .brand-name {
         font-size: 15px;
     }
 
+    /* .account-button: Pushes the account button to the right and reduces its padding on mobile screens. */
     .account-button {
         margin-left: auto;
         padding: 9px 10px;
         font-size: 12px;
     }
 
+    /* .navigation: Aligns navigation links to the left on mobile screens. */
     .navigation {
         justify-content: flex-start;
         gap: 14px;
     }
 
+    /* .tool-grid and .product-grid: Stacks cards into a single column on mobile screens. */
     .tool-grid,
     .product-grid {
         grid-template-columns: 1fr;
     }
 
+    /* .order-buttons and .support-form-buttons: Stacks action buttons vertically on mobile screens. */
     .order-buttons,
     .support-form-buttons {
         flex-direction: column;
     }
 
+    /* Makes form and toggle buttons full width on mobile screens for easier tapping. */
     .order-buttons button,
     .quote-submit,
     .support-form-buttons button {
         width: 100%;
     }
 
+    /* Reduces inner padding on panels and form cards on mobile screens. */
     .order-panel,
     .login-card,
     .quote-form,
