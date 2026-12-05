@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Set up the page information and connect the CSS and JavaScript files -->
+    <!-- Document metadata, stylesheet, and deferred script setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Request a product quote for commercial print and textile solutions.">
@@ -10,100 +10,86 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Show the announcement at the top of the page -->
+    <!-- Top announcement banner -->
     <div class="top-bar">
         <p>COMMERCIAL PRINT / TEXTILE</p>
     </div>
+    <!-- Main site header, navigation, and account link -->
     <header class="site-header">
         <a class="brand" href="index.html">
-            <!-- Show the K logo and website name -->
             <span class="brand-mark">K</span>
             <span class="brand-name">
                 KODAK
                 <small>BUSINESS HUB</small>
             </span>
         </a>
-        <!-- Links that take visitors to the main pages of the website -->
         <nav class="navigation" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="order.html">Orders</a>
             <a href="support.html">Support</a>
         </nav>
-        <!-- Link to the business account page -->
         <a class="account-button" href="login.html">
             Business Account
         </a>
     </header>
-    
+    <!-- Quote request intro and form -->
     <main class="quote-page">
-        <!-- Introduce the quote request page and explain what the form is for -->
-        <section class="quote-intro">
+        <!-- Page intro -->
+        <section class="intro">
             <p class="small-heading">QUOTE REQUEST</p>
             <h1>Request a Quote</h1>
+            <p class="intro-text">
             <p>
-                Interested in one of our Kodak products? Complete the form below and provide your project requirements. Our sales team can review your request and deliver the product to your company.
+                Interested in one of our Kodak products? Complete the form below and provide your project requirements. Our sales team can review your request and provide pricing information.
             </p>
         </section>
-        <!-- Form where customers enter their contact and project information -->
+        <!-- Customer and project quote form -->
         <section class="quote-form">
             <h2>Customer and Product Information</h2>
-            <!-- Let customers know which fields they need to fill out -->
             <p class="required-note">
                 Fields marked with * are required.
             </p>
-            <!-- Send the form information to the PHP file using POST -->
+            <!-- Submits quote data via POST to request-qoute.php -->
             <form id="request-quote-form" action="request-qoute.php" method="POST">
                 <div class="form-group">
-                    <!-- Show the product selected by the customer -->
                     <label for="product-name">Selected Product *</label>
-                    <!-- The product name is filled in by JavaScript when selected from the products page -->
                     <input type="text" id="product-name" name="productName" placeholder="Enter or select a product" readonly required>
                 </div>
-                <!-- Store the product ID so it can be sent to the database -->
                 <input type="hidden" id="product-id" name="productId">
                 <div class="form-group">
-                    <!-- Ask for the customer's full name -->
                     <label for="customer-name">Full Name *</label>
                     <input type="text" id="customer-name" name="customerName" placeholder="Enter your full name" required>
                 </div>
                 <div class="form-group">
-                    <!-- Ask for the name of the customer's business -->
                     <label for="business-name">Business Name *</label>
                     <input type="text" id="business-name" name="businessName" placeholder="Enter your company name" required>
                 </div>
                 <div class="form-group">
-                    <!-- Collect the customer's business email address -->
                     <label for="business-email">Business Email *</label>
                     <input type="email" id="business-email" name="businessEmail" placeholder="name@company.com" required>
                 </div>
                 <div class="form-group">
-                    <!-- Collect a phone number in case the customer needs to be contacted -->
                     <label for="phone">Phone Number *</label>
                     <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
                 </div>
                 <div class="form-group">
-                    <!-- Ask how many items or products the customer needs -->
                     <label for="quantity">Estimated Quantity *</label>
                     <input type="number" id="quantity" name="quantity" min="1" placeholder="Enter the quantity needed" required>
                 </div>
                 <div class="form-group">
-                    <!-- Give the customer space to explain their project -->
                     <label for="project-details">Project Details *</label>
                     <textarea id="project-details" name="projectDetails" placeholder="Tell us about your project, intended use, or any special requirements..." required></textarea>
                 </div>
-                <!-- Submit the completed quote request form -->
                 <button type="submit" class="quote-submit">
                     Submit Quote Request
                 </button>
-                <!-- Display a message about the form submission -->
                 <div id="quote-message" class="quote-message" role="status" aria-live="polite"></div>
             </form>
         </section>
     </main>
-    <!-- Footer with page links, Kodak research links, and the project disclaimer -->
+    <!-- Footer navigation, external reference links, and student disclaimer -->
     <footer class="site-footer">
-        <!-- Add links to the main website pages -->
         <div class="footer-links">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
@@ -111,20 +97,25 @@
             <a href="support.html">Support</a>
             <a href="login.html">Business Account</a>
         </div>
-     
-        <!-- Explain that this website was made as a student project -->
+        <p class="research-links">
+            Research:
+            <a href="https://www.kodak.com/en/print/products/" target="_blank" rel="noopener noreferrer">
+                Kodak Print Products
+            </a>
+            |
+            <a href="https://www.kodak.com/en/print/page/industrial-decor-textile/" target="_blank" rel="noopener noreferrer">
+                Kodak Industrial Décor and Textile
+            </a>
+        </p>
         <p class="disclaimer">
             Kodak Business Hub is a student-created website concept and is not an official Kodak ordering platform.
         </p>
     </footer>
-    <!-- AI code -->
-    <!-- Use the product ID in the URL to fill in the selected product -->
+    <!-- Pre-fills product fields from ?product= query parameter -->
     <script>
-        // Read the information added after the question mark in the URL
         const urlParameters = new URLSearchParams(window.location.search);
-        // Get the product ID from the URL
         const selectedProductId = urlParameters.get("product");
-        // Match each product ID with its name
+        // Map URL product slugs to display labels
         const products = {
             "prosper-6000": "KODAK PROSPER 6000 Press",
             "prosper-7000": "KODAK PROSPER 7000 Turbo Press",
@@ -136,25 +127,18 @@
             "kodacolor-dispersions": "KODAK KODACOLOR Dispersions",
             "optimax-primers": "KODAK OPTIMAX Primers"
         };
-        // Find the product name that matches the ID from the URL
         const productName = products[selectedProductId];
-        // Get the product name and hidden product ID fields from the form
         const productNameField = document.getElementById("product-name");
         const productIdField = document.getElementById("product-id");
-        // Fill in the product information if a matching product was found
+        // Lock product field when matched; allow free text when opened directly
         if (productName) {
             productNameField.value = productName;
             productIdField.value = selectedProductId;
-            // Keep the product name locked so it cannot be changed
             productNameField.readOnly = true;
         } else {
-            // Leave the product name empty if no product was selected
             productNameField.value = "";
-            // Allow the customer to enter a product name manually
             productNameField.readOnly = false;
         }
-        
     </script>
-     <!-- AI code done -->
 </body>
 </html>
