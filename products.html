@@ -1,7 +1,7 @@
-<!-- this file will show the products and inks that are used which other companies can buy  for their business-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Document metadata, stylesheet, and deferred script setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products | Kodak Business Hub</title>
@@ -34,145 +34,126 @@
             Business Account
         </a>
     </header>
-    
-  
-<!-- Main area that holds the product catalog -->
-<main class="intro">
-    <!-- Introduction shown at the top of the products page -->
-    <section class="intro">
-        <p class="small-heading">BROWSE CATALOG</p>
-        <h1>Products & <span>Supplies.</span></h1>
-        <p class="intro-text">
-            Take a look at Kodak's printing machines and ink supplies. Select a product to learn more about it and see its price.
-            Then select request a qoute to order the product of choice. 
-        </p>
-    </section>
-    <!-- Section for printing machines and equipment -->
-    <section class="product-section" id="machines">
-        <h2>Printing Machines</h2>
-        <p class="section-description">
-            Browse printing machines and other equipment used by businesses to prepare and print different materials.
-        </p>
-        <!-- Container that holds all the printing machine cards -->
-        <div class="product-grid">
-            <!-- First product card for the PROSPER 6000 -->
-            <article class="product-card">
-                <!-- Show the type of product -->
-                <span class="product-type">Digital Printing</span>
-                <!-- Product name -->
-                <h3>PROSPER 6000 Press</h3>
-                <!-- Short description of the machine -->
-                <p>
-                    The PROSPER 6000 is a large printing press used for jobs like books, catalogs, and direct mail. It is made for businesses that print large amounts of material.
-                </p>
-                <!-- Link to the product details page with its product name in the URL -->
-                <a href="product-details.html?product=prosper-6000" class="details-button">View Details</a>
-            </article>
-            <!-- Second product card for the PROSPER 7000 -->
-            <article class="product-card">
-                <span class="product-type">Digital Printing</span>
-                <h3>PROSPER 7000 Turbo Press</h3>
-                <p>
-                    The PROSPER 7000 Turbo is a fast printing press designed for large printing jobs. It can print materials such as books, catalogs, and direct mail.
-                </p>
-                <!-- Open the details page for the PROSPER 7000 -->
-                <a href="product-details.html?product=prosper-7000" class="details-button">View Details</a>
-            </article>
-            <!-- Third product card for MAGNUS Platesetters -->
-            <article class="product-card">
-                <span class="product-type">Plate Making</span>
-                <h3>MAGNUS Platesetters</h3>
-                <p>
-                    MAGNUS Platesetters prepare printing plates from digital designs. These plates are then used by printing machines to produce the final materials.
-                </p>
-                <!-- Open the details page for MAGNUS Platesetters -->
-                <a href="product-details.html?product=magnus-platesetter" class="details-button">View Details</a>
-            </article>
-            <!-- Fourth product card for PROSPER Imprinting Systems -->
-            <article class="product-card">
-                <span class="product-type">Hybrid Printing</span>
-                <h3>PROSPER Imprinting Systems</h3>
-                <p>
-                    These systems add digital printing to equipment that a business already owns. They can print things like text, images, and barcodes.
-                </p>
-                <!-- Open the details page for PROSPER Imprinting Systems -->
-                <a href="product-details.html?product=prosper-imprinting" class="details-button">View Details</a>
-            </article>
-            <!-- Fifth product card for Finishing Solutions -->
-            <article class="product-card">
-                <span class="product-type">Finishing Equipment</span>
-                <h3>KODAK Finishing Solutions</h3>
-                <p>
-                    Kodak's finishing equipment helps businesses handle printed paper rolls. It is used to keep materials moving through the printing process.
-                </p>
-                <!-- Open the details page for Finishing Solutions -->
-                <a href="product-details.html?product=finishing-solutions" class="details-button">View Details</a>
-            </article>
+    <!-- Catalog overview, equipment grid, and ink supplies -->
+    <main class="products-page">
+        <!-- Page intro -->
+        <section class="intro">
+            <p class="small-heading">BROWSE CATALOG</p>
+            <h1>Products & <span>Supplies.</span></h1>
+            <p class="intro-text">
+                Explore commercial printing equipment and ink supplies for professional printing operations. Browse product types, learn what they do, and select View Details to continue to the product information and inventory page.
+            </p>
+        </section>
+        <!-- Printing presses, platesetters, and finishing equipment -->
+        <section class="product-section" id="machines">
+            <h2>Printing Machines</h2>
+            <p class="section-description">
+                Explore equipment used to produce commercial print materials, prepare printing plates, and add digital printing capabilities to existing production systems.
+            </p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <span class="product-type">Digital Printing</span>
+                    <h3>PROSPER 6000 Press</h3>
+                    <p>
+                        A production inkjet press designed for high-volume printing. It can be used for applications such as books, direct mail, and other commercial print jobs.
+                    </p>
+                    <a href="product-detail.html?product=prosper-6000" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=prosper-6000" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Digital Printing</span>
+                    <h3>PROSPER 7000 Turbo Press</h3>
+                    <p>
+                        A high-speed inkjet press designed for businesses that need to produce large volumes of printed material efficiently.
+                    </p>
+                    <a href="product-detail.html?product=prosper-7000" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=prosper-7000" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Plate Making</span>
+                    <h3>MAGNUS Platesetters</h3>
+                    <p>
+                        Equipment used to transfer digital print designs onto printing plates before production on compatible offset printing presses.
+                    </p>
+                    <a href="product-detail.html?product=magnus-platesetter" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=magnus-platesetter" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Hybrid Printing</span>
+                    <h3>PROSPER Imprinting Systems</h3>
+                    <p>
+                        Digital printing systems that can add inkjet printing capabilities to compatible existing presses and finishing equipment.
+                    </p>
+                    <a href="product-detail.html?product=prosper-imprinting" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=prosper-imprinting" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Finishing Equipment</span>
+                    <h3>KODAK Finishing Solutions</h3>
+                    <p>
+                        Equipment that helps handle and finish printed materials. Examples include roll handling, winding, and rewinding solutions.
+                    </p>
+                    <a href="product-detail.html?product=finishing-solutions" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=finishing-solutions" class="quote-button">Request Quote</a>
+                </article>
+            </div>
+        </section>
+        <!-- Inks, pigment dispersions, and primers -->
+        <section class="product-section" id="inks">
+            <h2>Ink Supplies</h2>
+            <p class="section-description">
+                Explore ink products and related materials used in compatible digital printing systems. Product selection depends on the printing equipment and application.
+            </p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <span class="product-type">Ink Supply</span>
+                    <h3>EKTACOLOR Inks</h3>
+                    <p>
+                        Kodak inkjet inks designed to help produce consistent color and image quality on compatible printing systems.
+                    </p>
+                    <a href="product-detail.html?product=ektacolor-inks" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=ektacolor-inks" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Ink Supply</span>
+                    <h3>KODACHROME Inks</h3>
+                    <p>
+                        Inkjet inks developed for compatible printing applications, with an emphasis on color, image stability, and fine detail.
+                    </p>
+                    <a href="product-detail.html?product=kodachrome-inks" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=kodachrome-inks" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Ink Materials</span>
+                    <h3>KODACOLOR Dispersions</h3>
+                    <p>
+                        Concentrated pigment dispersions intended for ink manufacturers and original equipment manufacturers, rather than a general-purpose finished ink supply.
+                    </p>
+                    <a href="product-detail.html?product=kodacolor-dispersions" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=kodacolor-dispersions" class="quote-button">Request Quote</a>
+                </article>
+                <article class="product-card">
+                    <span class="product-type">Printing Primer</span>
+                    <h3>OPTIMAX Primers</h3>
+                    <p>
+                        Primers designed for compatible PROSPER printing technologies to prepare a surface for printing. A primer is not the same as ink.
+                    </p>
+                    <a href="product-detail.html?product=optimax-primers" class="details-button">View Details</a>
+                    <a href="request-qoute.html?product=optimax-primers" class="quote-button">Request Quote</a>
+                </article>
+            </div>
+        </section>
+        <!-- Inventory placeholder notice -->
+        <div class="inventory-notice">
+            <strong>Product Inventory</strong>
+            <p>
+                Select View Details to open the product information page. Inventory quantities, availability, and additional product information can be added to that page later.
+            </p>
+            <p>
+                This website is a student concept. Inventory information is not connected to a live Kodak inventory system.
+            </p>
         </div>
-    </section>
-    <!-- Section for inks and other printing supplies -->
-    <section class="product-section" id="inks">
-        <h2>Ink Supplies</h2>
-        <p class="section-description">
-            Browse different inks and printing materials made for compatible Kodak printing systems.
-        </p>
-        <!-- Container that holds all the ink supply cards -->
-        <div class="product-grid">
-            <!-- First ink product card for EKTACOLOR Inks -->
-            <article class="product-card">
-                <span class="product-type">Ink Supply</span>
-                <h3>EKTACOLOR Inks</h3>
-                <p>
-                    EKTACOLOR Inks are used with compatible Kodak PROSPER presses. They help produce clear images and consistent colors.
-                </p>
-                <!-- Open the details page for EKTACOLOR Inks -->
-                <a href="product-details.html?product=ektacolor-inks" class="details-button">View Details</a>
-            </article>
-            <!-- Second ink product card for KODACHROME Inks -->
-            <article class="product-card">
-                <span class="product-type">Ink Supply</span>
-                <h3>KODACHROME Inks</h3>
-                <p>
-                    KODACHROME Inks are made for compatible Kodak printing systems. They are designed to produce strong colors and detailed prints.
-                </p>
-                <!-- Open the details page for KODACHROME Inks -->
-                <a href="product-details.html?product=kodachrome-inks" class="details-button">View Details</a>
-            </article>
-            <!-- Third ink product card for KODACOLOR Dispersions -->
-            <article class="product-card">
-                <span class="product-type">Ink Materials</span>
-                <h3>KODACOLOR Dispersions</h3>
-                <p>
-                    KODACOLOR Dispersions are used by ink manufacturers to make printing inks. They contain concentrated pigments that provide color.
-                </p>
-                <!-- Open the details page for KODACOLOR Dispersions -->
-                <a href="product-details.html?product=kodacolor-dispersions" class="details-button">View Details</a>
-            </article>
-            <!-- Fourth ink product card for OPTIMAX Primers -->
-            <article class="product-card">
-                <span class="product-type">Printing Primer</span>
-                <h3>OPTIMAX Primers</h3>
-                <p>
-                    OPTIMAX Primers are applied to a surface before printing. They help the ink stick better to materials such as paper and plastic.
-                </p>
-                <!-- Open the details page for OPTIMAX Primers -->
-                <a href="product-details.html?product=optimax-primers" class="details-button">View Details</a>
-            </article>
-        </div>
-    </section>
-    <!-- Notice at the bottom  -->
-    <div class="inventory-notice">
-        <strong>Product Inventory</strong>
-        <p>
-            Select View Details to learn more about a product and see its sample price.
-        </p>
-        <p>
-            This website is a student project. Product availability and inventory are not connected to Kodak's actual inventory system.
-        </p>
-    </div>
-</main>
-
-    
+    </main>
     <!-- Footer navigation and student disclaimer -->
     <footer class="site-footer">
         <div class="footer-links">
