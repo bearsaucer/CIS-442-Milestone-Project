@@ -21,7 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Get the form values and remove extra spaces
     $fullName         = trim($_POST['fullName'] ?? '');
     $businessEmail    = strtolower(trim($_POST['businessEmail'] ?? ''));
-    $userId           = trim($_POST['userId'] ?? '');
     $issueType        = trim($_POST['issueType'] ?? '');
     $issueDescription = trim($_POST['issueDescription'] ?? '');
     $physicalVisit    = trim($_POST['physicalVisit'] ?? '');
@@ -30,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (
         $fullName === '' ||
         $businessEmail === '' ||
-        $userId === '' ||
         $issueType === '' ||
         $issueDescription === '' ||
         $physicalVisit === ''
@@ -41,15 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Prepare the SQL statement to save the support request
     $stmt = mysqli_prepare(
         $dbc,
-        "INSERT INTO support_tickets (full_name, business_email, user_id, issue_type, issue_description, physical_visit) VALUES (?, ?, ?, ?, ?, ?)"
+        "INSERT INTO support_tickets (full_name, business_email, issue_type, issue_description, physical_visit) VALUES (?, ?, ?, ?, ?)"
     );
     // Connect the form values to the SQL statement
     mysqli_stmt_bind_param(
         $stmt,
-        "ssssss",
+        "sssss",
         $fullName,
         $businessEmail,
-        $userId,
         $issueType,
         $issueDescription,
         $physicalVisit
@@ -65,7 +62,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         print "Reference ID: " . htmlspecialchars($ticketId) . "<br />";
         print "Name: " . htmlspecialchars($fullName) . "<br />";
         print "Email: " . htmlspecialchars($businessEmail) . "<br />";
-        print "User ID: " . htmlspecialchars($userId) . "<br />";
         print "Issue Type: " . htmlspecialchars($issueType) . "<br />";
         print "Physical Visit: " . htmlspecialchars($physicalVisit) . "<br />";
 
