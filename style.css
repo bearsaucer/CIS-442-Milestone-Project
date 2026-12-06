@@ -249,6 +249,7 @@ body {
 .quote-submit,
 .support-form-buttons button,
 .details-button,
+.quote-button,
 .detail-quote-button {
     display: inline-block;
     padding: 12px 20px;
@@ -272,6 +273,7 @@ body {
 .quote-submit:hover,
 .support-form-buttons button:hover,
 .details-button:hover,
+.quote-button:hover,
 .detail-quote-button:hover {
     background-color: #e6b800;
     /* translateY() moves the element up or down without changing the space it takes up. */
@@ -613,14 +615,13 @@ fieldset.support-form-group {
     padding: 25px;
     /* rgba() sets a color with transparency; the last number controls how see-through it is. */
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
-/* .product-card:hover: Controls the product card on hover. It moves the element slightly up and highlights the border. */
+/* .product-card:hover: Controls the product card on hover. It moves the element slightly up. */
 .product-card:hover {
     /* translateY() moves the element up or down without changing the space it takes up. */
     transform: translateY(-4px);
-    border-color: #c82026;
 }
 
 /* .product-type and .detail-category: Controls the yellow category badge on product cards and detail pages. */
@@ -651,6 +652,10 @@ fieldset.support-form-group {
 /* .product-card .details-button: Pushes the View Details button to the bottom of each card so buttons align evenly. */
 .product-card .details-button {
     margin-top: auto;
+}
+
+.product-card .quote-button {
+    margin-top: 10px;
 }
 
 /* .detail-page: Controls the product details page area. It keeps the content from becoming too wide; uses auto margins to center the content; adds space inside the element. */
